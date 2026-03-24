@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+<title>Jain Paratha Royal Booklet v2 | Bhramaastra Advisory Services</title>
+
+<style>
+/* ── SELF-CONTAINED FONT STACK (no external dependencies) ──
+   Display (headers): Palatino/Georgia feels royal — all devices have it
+   Body: System UI — crisp on every OS  
+   Gujarati: Built-in on all modern Android/iOS since 2014 */
+@font-face {
+  font-family: 'CinzelFallback';
+  src: local('Palatino Linotype'), local('Palatino'), local('Book Antiqua'), local('Georgia');
+}
+
+:root{--navy:#022D69;--navy2:#0D1F5C;--royal:#1A4BB5;--gold:#D8B762;--gold2:#C9A84C;--gold-light:#F0D88A;--cream:#FFFEF5;--cream2:#FFF8E7;--cream3:#F5EDD4;--text:#1A1A2E;--text2:#3D3D5C;--green:#2E7D32;--eco:#1B5E20;--amber:#E65100;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(ellipse at 30% 20%,#1A3A8C 0%,#0D1F5C 35%,#020D33 70%,#000820 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(1px 1px at 20% 15%,rgba(216,183,98,.5) 0%,transparent 100%),radial-gradient(1px 1px at 60% 30%,rgba(255,255,255,.4) 0%,transparent 100%),radial-gradient(1px 1px at 80% 60%,rgba(216,183,98,.3) 0%,transparent 100%),radial-gradient(1px 1px at 40% 80%,rgba(255,255,255,.3) 0%,transparent 100%),radial-gradient(2px 2px at 10% 70%,rgba(216,183,98,.4) 0%,transparent 100%),radial-gradient(1px 1px at 90% 10%,rgba(255,255,255,.5) 0%,transparent 100%);pointer-events:none;z-index:0;}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.12;pointer-events:none;animation:orbFloat 8s ease-in-out infinite alternate;z-index:0;}
+.orb1{width:400px;height:400px;background:var(--royal);top:-100px;left:-100px;animation-delay:0s;}
+.orb2{width:300px;height:300px;background:var(--gold);bottom:-80px;right:-80px;animation-delay:-4s;}
+.orb3{width:200px;height:200px;background:var(--royal);top:50%;right:10%;animation-delay:-2s;}
+@keyframes orbFloat{0%{transform:translate(0,0);}100%{transform:translate(20px,30px);}}
+
+/* ── LANGUAGE TOGGLE ── */
+.lang-toggle{position:fixed;top:12px;left:12px;display:flex;gap:4px;z-index:200;}
+.lang-btn{padding:4px 10px;border-radius:20px;border:1px solid rgba(216,183,98,.4);background:rgba(2,45,105,.5);backdrop-filter:blur(10px);color:rgba(216,183,98,.7);font-size:10px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:1px;transition:all .2s;}
+.lang-btn.active{background:rgba(2,45,105,.9);color:var(--gold);border-color:var(--gold);}
+.sound-toggle{position:fixed;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(216,183,98,.3);background:rgba(2,45,105,.5);backdrop-filter:blur(10px);color:var(--gold);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:200;transition:all .2s;}
+.jain-indicator{position:fixed;bottom:12px;right:12px;font-size:10px;color:rgba(216,183,98,.4);letter-spacing:1px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;z-index:100;}
+
+/* ── BOOK STRUCTURE ── */
+.app{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px;padding:10px;}
+.book-stage{position:relative;width:min(760px,96vw);}
+.book-wrap{position:relative;width:100%;perspective:2000px;}
+.book{position:relative;width:100%;height:min(520px,75vh);transform-style:preserve-3d;border-radius:4px 14px 14px 4px;box-shadow:-8px 0 20px rgba(0,0,0,.5),0 20px 60px rgba(0,0,0,.7),0 0 0 1px rgba(216,183,98,.2);}
+.spine{position:absolute;left:0;top:0;width:18px;height:100%;background:linear-gradient(to right,#5C3D00,var(--gold2),#8B6914,var(--gold),#5C3D00);border-radius:4px 0 0 4px;z-index:50;box-shadow:2px 0 8px rgba(0,0,0,.6);}
+.spine::after{content:'BAS';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:8px;color:var(--navy);letter-spacing:3px;font-weight:700;white-space:nowrap;}
+.page-front{position:absolute;inset:0 0 0 18px;background:linear-gradient(135deg,var(--cream) 0%,var(--cream2) 50%,var(--cream3) 100%);border-radius:0 12px 12px 0;overflow:hidden;}
+.page-front.flip-out{transform-origin:left center;animation:pageFlipOut .35s ease-in forwards;}
+.page-front.flip-in{transform-origin:left center;animation:pageFlipIn .35s ease-out forwards;}
+.page-front.flip-back-out{transform-origin:left center;animation:pageFlipBackOut .35s ease-in forwards;}
+.page-front.flip-back-in{transform-origin:left center;animation:pageFlipBackIn .35s ease-out forwards;}
+@keyframes pageFlipOut{0%{transform:rotateY(0deg);}100%{transform:rotateY(-90deg);box-shadow:-10px 0 30px rgba(0,0,0,.4);}}
+@keyframes pageFlipIn{0%{transform:rotateY(90deg);}100%{transform:rotateY(0deg);}}
+@keyframes pageFlipBackOut{0%{transform:rotateY(0deg);}100%{transform:rotateY(90deg);}}
+@keyframes pageFlipBackIn{0%{transform:rotateY(-90deg);}100%{transform:rotateY(0deg);}}
+.page-corner{position:absolute;bottom:0;right:0;width:28px;height:28px;background:linear-gradient(225deg,var(--cream3) 45%,var(--gold2) 50%,var(--navy) 100%);clip-path:polygon(100% 0,100% 100%,0 100%);z-index:20;cursor:pointer;opacity:.7;transition:opacity .2s,transform .2s;}
+.page-corner:hover{opacity:1;transform:scale(1.2);}
+.page-inner{width:100%;height:100%;overflow:hidden;position:relative;}
+
+/* ══════════════════════════════════
+   COVER PAGE — mandala fixed
+══════════════════════════════════ */
+.cover-page{width:100%;height:100%;background:linear-gradient(135deg,var(--navy) 0%,#0A2456 40%,#1A3880 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 32px 22px;position:relative;overflow:hidden;}
+/* Main light radial — keeps atmosphere WITHOUT obscuring text */
+.cover-page::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(216,183,98,.07) 0%,transparent 65%);pointer-events:none;}
+/* Mandala now sits ONLY in the corners — very transparent watermark treatment */
+.cover-mandala-tl,.cover-mandala-br{position:absolute;opacity:.055;pointer-events:none;}
+.cover-mandala-tl{top:-40px;left:-40px;width:200px;height:200px;}
+.cover-mandala-br{bottom:-40px;right:-40px;width:200px;height:200px;}
+/* Text blocks get a subtle backdrop for legibility */
+.cover-text-shield{position:relative;z-index:2;background:linear-gradient(135deg,rgba(2,13,50,.35) 0%,rgba(2,45,105,.2) 100%);border-radius:12px;padding:10px 18px;backdrop-filter:blur(2px);}
+
+.cover-top{display:flex;align-items:center;gap:12px;z-index:3;}
+.bas-mono-text{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(22px,4vw,36px);font-weight:700;color:var(--gold);letter-spacing:6px;text-shadow:0 2px 20px rgba(0,0,0,.6),0 0 30px rgba(216,183,98,.4);}
+.cover-divider{width:80px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);z-index:3;}
+.cover-main{text-align:center;z-index:3;}
+.cover-emoji{font-size:clamp(36px,6vw,52px);margin-bottom:12px;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));}
+.cover-title{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(18px,3.5vw,30px);font-weight:700;color:var(--gold-light);letter-spacing:4px;line-height:1.3;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.7);}
+.cover-subtitle{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(10px,1.8vw,14px);color:rgba(216,183,98,.85);letter-spacing:3px;font-weight:400;}
+.cover-tagline{color:rgba(255,255,255,.6);font-size:clamp(9px,1.4vw,11px);letter-spacing:2px;margin-top:10px;font-style:italic;}
+.cover-gu-title{font-family:system-ui,-apple-system,'Noto Sans Gujarati',sans-serif;font-size:clamp(13px,2.2vw,20px);color:rgba(216,183,98,.75);margin-top:6px;letter-spacing:1px;display:none;}
+.cover-stats{display:flex;gap:16px;z-index:3;}
+.stat-pill{text-align:center;padding:8px 14px;border:1px solid rgba(216,183,98,.35);border-radius:40px;background:rgba(2,13,50,.45);backdrop-filter:blur(4px);}
+.stat-num{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(14px,2.5vw,20px);color:var(--gold);font-weight:700;display:block;text-shadow:0 0 12px rgba(216,183,98,.4);}
+.stat-label{font-size:clamp(7px,1vw,9px);color:rgba(255,255,255,.55);letter-spacing:1.5px;text-transform:uppercase;}
+.cover-bottom{display:flex;flex-direction:column;align-items:center;gap:6px;z-index:3;}
+.cover-bas-full{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(8px,1.2vw,10px);color:rgba(216,183,98,.6);letter-spacing:2px;}
+
+/* ══════════════════════════════════
+   STANDARD PAGE HEADER
+══════════════════════════════════ */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--gold2);}
+.page-header-title{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(13px,2vw,17px);color:var(--navy);font-weight:700;letter-spacing:2px;}
+.page-bas-badge{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:8px;color:var(--gold2);letter-spacing:2px;border:1px solid var(--gold2);padding:3px 8px;border-radius:20px;}
+
+/* ══════════════════════════════════
+   INTRO PAGE
+══════════════════════════════════ */
+.intro-page{padding:28px 30px;height:100%;position:relative;overflow-y:auto;}
+.intro-page::-webkit-scrollbar{width:3px;}
+.intro-page::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:2px;}
+.intro-section{margin-bottom:14px;}
+.intro-section h3{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(10px,1.5vw,13px);color:var(--navy);font-weight:600;margin-bottom:6px;padding-left:10px;border-left:3px solid var(--gold);letter-spacing:1px;}
+.intro-section p{font-size:clamp(9px,1.3vw,11.5px);color:var(--text2);line-height:1.65;}
+.jain-rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.jain-rule{display:flex;align-items:center;gap:6px;background:rgba(2,45,105,.05);padding:6px 10px;border-radius:6px;border-left:2px solid var(--gold);}
+.jain-rule-icon{font-size:14px;}
+.jain-rule-text{font-size:clamp(8px,1.2vw,10px);color:var(--text2);line-height:1.3;}
+.watermark-bg{position:absolute;bottom:16px;right:16px;opacity:.035;width:130px;height:130px;pointer-events:none;}
+
+/* ══════════════════════════════════
+   TOC
+══════════════════════════════════ */
+.toc-page{padding:24px 28px;height:100%;overflow-y:auto;}
+.toc-page::-webkit-scrollbar{width:3px;}
+.toc-page::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:2px;}
+.toc-categories{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+.toc-cat{padding:10px 14px;border-radius:8px;border-left:3px solid var(--gold);background:linear-gradient(to right,rgba(2,45,105,.06),transparent);}
+.toc-cat-header{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(10px,1.5vw,12px);color:var(--navy);font-weight:700;margin-bottom:6px;letter-spacing:1px;}
+.toc-cat-list{display:flex;flex-wrap:wrap;gap:4px 8px;}
+.toc-item{font-size:clamp(8px,1.1vw,10px);color:var(--text2);cursor:pointer;padding:2px 8px;border-radius:12px;background:rgba(26,75,181,.06);border:1px solid rgba(216,183,98,.3);transition:all .2s;white-space:nowrap;}
+.toc-item:hover{background:rgba(216,183,98,.2);color:var(--navy);}
+
+/* ══════════════════════════════════
+   CATEGORY DIVIDER
+══════════════════════════════════ */
+.divider-page{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;position:relative;overflow:hidden;}
+.div-bg{position:absolute;inset:0;opacity:.05;}
+.div-cat-emoji{font-size:clamp(36px,7vw,56px);margin-bottom:16px;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.div-cat-name{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(16px,3vw,24px);font-weight:700;color:var(--navy);letter-spacing:4px;text-align:center;margin-bottom:4px;}
+.div-cat-name-gu{font-family:system-ui,-apple-system,'Noto Sans Gujarati',sans-serif;font-size:clamp(13px,2.3vw,19px);color:var(--text2);text-align:center;margin-bottom:8px;display:none;}
+.div-cat-sub{font-size:clamp(9px,1.3vw,11px);color:var(--text2);text-align:center;line-height:1.6;max-width:420px;}
+.div-recipe-count{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.div-badge{font-size:clamp(8px,1.1vw,10px);background:rgba(2,45,105,.07);border:1px solid rgba(216,183,98,.4);color:var(--text2);padding:4px 10px;border-radius:20px;}
+.div-line{width:60px;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:14px auto;}
+
+/* ══════════════════════════════════
+   RECIPE PAGE
+══════════════════════════════════ */
+.recipe-page{padding:14px 18px 10px;height:100%;overflow-y:auto;position:relative;}
+.recipe-page::-webkit-scrollbar{width:3px;}
+.recipe-page::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:2px;}
+.recipe-header{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:8px;border-bottom:2px solid var(--gold2);margin-bottom:10px;}
+.recipe-id{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(26px,4.5vw,40px);color:rgba(2,45,105,.09);font-weight:900;line-height:1;margin-right:8px;flex-shrink:0;}
+.recipe-title-block{flex:1;}
+.recipe-cat-tag{display:inline-block;font-size:clamp(7px,1vw,9px);background:rgba(2,45,105,.08);color:var(--royal);padding:2px 8px;border-radius:12px;letter-spacing:1.5px;font-weight:600;margin-bottom:3px;text-transform:uppercase;}
+.recipe-name{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(13px,2.2vw,18px);color:var(--navy);font-weight:700;letter-spacing:2px;line-height:1.2;margin-bottom:2px;}
+.recipe-name-gu{font-family:system-ui,-apple-system,'Noto Sans Gujarati',sans-serif;font-size:clamp(11px,1.8vw,15px);color:var(--text2);line-height:1.2;margin-bottom:3px;display:none;}
+.recipe-desc{font-size:clamp(8px,1.1vw,10px);color:var(--text2);font-style:italic;line-height:1.4;}
+.recipe-emoji{font-size:clamp(24px,4vw,34px);flex-shrink:0;margin-left:8px;}
+.jain-badge{position:absolute;top:10px;right:10px;background:rgba(46,125,50,.1);border:1px solid #4CAF50;border-radius:20px;padding:3px 8px;font-size:clamp(6px,.9vw,8px);color:#2E7D32;font-weight:700;letter-spacing:1px;}
+
+/* Recipe body grid */
+.recipe-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;}
+.ingredients-block,.nutrition-block,.method-block{background:linear-gradient(to bottom,rgba(2,45,105,.03),rgba(2,45,105,.06));border-radius:8px;padding:9px;border:1px solid rgba(216,183,98,.2);}
+.block-title{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(8px,1.2vw,10px);color:var(--navy);font-weight:700;letter-spacing:2px;margin-bottom:6px;text-transform:uppercase;display:flex;align-items:center;gap:4px;}
+.block-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--gold2),transparent);}
+.servings-toggle{display:flex;gap:4px;margin-bottom:7px;}
+.srv-btn{font-size:clamp(7px,1vw,9px);padding:2px 7px;border-radius:12px;border:1px solid rgba(216,183,98,.4);background:transparent;color:var(--text2);cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;transition:all .2s;font-weight:500;}
+.srv-btn.active{background:var(--navy);color:var(--gold);border-color:var(--navy);}
+.ing-list{list-style:none;}
+.ing-item{display:flex;justify-content:space-between;align-items:baseline;padding:2.5px 0;border-bottom:1px dashed rgba(216,183,98,.2);font-size:clamp(8px,1.1vw,10px);line-height:1.3;}
+.ing-item:last-child{border-bottom:none;}
+.ing-name{color:var(--text2);flex:1;}
+.ing-amount{color:var(--navy);font-weight:600;font-size:clamp(8px,1.1vw,10px);background:rgba(216,183,98,.12);padding:1px 5px;border-radius:4px;white-space:nowrap;}
+.cooking-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;}
+.meta-chip{display:flex;align-items:center;gap:3px;font-size:clamp(7px,1vw,9px);padding:2px 7px;border-radius:12px;background:rgba(2,45,105,.06);color:var(--text2);}
+.nutrition-main{text-align:center;padding:6px 0;margin-bottom:7px;border-bottom:1px solid rgba(216,183,98,.2);}
+.cal-big{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(20px,3.5vw,30px);color:var(--navy);font-weight:700;line-height:1;}
+.cal-unit{font-size:clamp(9px,1.3vw,11px);color:var(--text2);font-weight:400;}
+.cal-label{font-size:clamp(7px,1vw,9px);color:var(--text2);letter-spacing:1.5px;}
+.nut-bars{display:flex;flex-direction:column;gap:3px;}
+.nut-row{display:flex;align-items:center;gap:5px;}
+.nut-label{font-size:clamp(7px,1vw,9px);color:var(--text2);width:45px;flex-shrink:0;}
+.nut-bar-wrap{flex:1;height:4px;background:rgba(2,45,105,.08);border-radius:3px;overflow:hidden;}
+.nut-bar{height:100%;border-radius:3px;transition:width .5s ease;}
+.nut-val{font-size:clamp(7px,1vw,9px);color:var(--navy);font-weight:600;width:26px;text-align:right;}
+.method-block{margin-bottom:8px;}
+.method-steps{display:flex;flex-direction:column;gap:4px;}
+.method-step{display:flex;gap:7px;align-items:flex-start;font-size:clamp(8px,1.1vw,10px);color:var(--text2);line-height:1.4;}
+.step-num{flex-shrink:0;width:17px;height:17px;background:var(--navy);color:var(--gold);font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+
+/* Footer with tip, YT, ECO */
+.recipe-footer{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;margin-bottom:6px;}
+.tip-block{background:rgba(46,125,50,.06);border-left:3px solid #4CAF50;padding:6px 9px;border-radius:0 6px 6px 0;}
+.tip-label{font-size:clamp(7px,1vw,9px);color:#2E7D32;font-weight:700;letter-spacing:1px;margin-bottom:2px;}
+.tip-text{font-size:clamp(7px,1vw,9px);color:var(--text2);line-height:1.4;font-style:italic;}
+.yt-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(135deg,#FF0000,#CC0000);color:white;padding:7px 10px;border-radius:8px;text-decoration:none;cursor:pointer;flex-shrink:0;transition:transform .2s,box-shadow .2s;box-shadow:0 3px 10px rgba(255,0,0,.3);}
+.yt-btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(255,0,0,.4);}
+.yt-icon{font-size:14px;}
+.yt-text{font-size:clamp(6px,.9vw,8px);letter-spacing:.5px;font-weight:700;white-space:nowrap;text-align:center;}
+
+/* ══════════════════════════════════
+   ECO IMPACT STRIP — new
+══════════════════════════════════ */
+.eco-strip{background:linear-gradient(135deg,rgba(27,94,32,.08) 0%,rgba(27,94,32,.04) 100%);border:1px solid rgba(76,175,80,.3);border-radius:8px;padding:7px 10px;display:grid;grid-template-columns:auto auto auto 1fr;gap:6px 12px;align-items:center;}
+.eco-cell{display:flex;flex-direction:column;align-items:center;}
+.eco-val{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(10px,1.6vw,13px);color:var(--eco);font-weight:700;line-height:1;}
+.eco-sub{font-size:clamp(6px,.9vw,8px);color:var(--text2);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;}
+.eco-separator{width:1px;height:28px;background:rgba(76,175,80,.25);}
+.eco-give{display:flex;align-items:flex-start;gap:5px;}
+.eco-give-icon{font-size:14px;flex-shrink:0;}
+.eco-give-text{font-size:clamp(7px,1vw,9px);color:var(--eco);line-height:1.35;}
+.eco-give-text strong{font-weight:700;display:block;margin-bottom:1px;}
+.eco-vs{font-size:clamp(6px,.85vw,8px);color:var(--text2);opacity:.7;grid-column:1/-1;border-top:1px dashed rgba(76,175,80,.2);padding-top:4px;margin-top:2px;}
+
+/* ══════════════════════════════════
+   ECO PHILOSOPHY PAGE
+══════════════════════════════════ */
+.eco-page{padding:22px 26px;height:100%;overflow-y:auto;position:relative;}
+.eco-page::-webkit-scrollbar{width:3px;}
+.eco-page::-webkit-scrollbar-thumb{background:#4CAF50;border-radius:2px;}
+.eco-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.eco-stat-card{background:linear-gradient(135deg,rgba(27,94,32,.07),rgba(27,94,32,.03));border:1px solid rgba(76,175,80,.3);border-radius:10px;padding:10px 12px;text-align:center;}
+.eco-stat-big{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(18px,3vw,26px);color:var(--eco);font-weight:700;line-height:1;}
+.eco-stat-label{font-size:clamp(8px,1.1vw,10px);color:var(--text2);margin-top:4px;line-height:1.4;}
+.give-back-grid{display:flex;flex-direction:column;gap:7px;margin-top:10px;}
+.give-item{display:flex;gap:10px;align-items:flex-start;background:rgba(2,45,105,.04);border-radius:8px;padding:8px 10px;border-left:3px solid var(--gold);}
+.give-icon{font-size:18px;flex-shrink:0;}
+.give-content h4{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(9px,1.3vw,11px);color:var(--navy);font-weight:700;letter-spacing:1px;margin-bottom:2px;}
+.give-content p{font-size:clamp(8px,1.1vw,10px);color:var(--text2);line-height:1.45;}
+.science-note{font-size:clamp(7px,1vw,9px);color:var(--text2);opacity:.7;font-style:italic;margin-top:8px;padding:6px 10px;border-radius:6px;background:rgba(2,45,105,.04);border:1px dashed rgba(216,183,98,.3);}
+
+/* ══════════════════════════════════
+   CLOSING PAGE — mandala fixed
+══════════════════════════════════ */
+.closing-page{width:100%;height:100%;background:linear-gradient(135deg,var(--navy) 0%,#0A2456 40%,#1A3880 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 32px;position:relative;overflow:hidden;text-align:center;}
+/* Mandala pushed to corners only, very faint */
+.closing-mandala-tl,.closing-mandala-br{position:absolute;opacity:.05;pointer-events:none;}
+.closing-mandala-tl{top:-30px;left:-30px;width:180px;height:180px;}
+.closing-mandala-br{bottom:-30px;right:-30px;width:180px;height:180px;}
+/* Gentle radial — doesn't interfere with text */
+.closing-page::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(216,183,98,.06) 0%,transparent 70%);pointer-events:none;}
+.closing-heart{font-size:clamp(28px,5vw,44px);margin-bottom:12px;z-index:1;filter:drop-shadow(0 0 10px rgba(216,183,98,.4));}
+.closing-main{z-index:1;max-width:480px;}
+.closing-title{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(11px,2vw,16px);color:var(--gold);letter-spacing:3px;margin-bottom:6px;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.5);}
+.closing-subtitle{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(13px,2.5vw,20px);font-weight:700;color:var(--gold-light);letter-spacing:4px;margin-bottom:12px;text-shadow:0 2px 12px rgba(0,0,0,.6);}
+.closing-dedication{font-size:clamp(10px,1.5vw,12.5px);color:rgba(255,255,255,.72);line-height:1.85;margin-bottom:14px;font-style:italic;text-shadow:0 1px 4px rgba(0,0,0,.5);}
+.closing-sig{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(11px,1.8vw,15px);color:var(--gold);letter-spacing:3px;margin-top:6px;text-shadow:0 0 12px rgba(216,183,98,.3);}
+.closing-sig-sub{font-size:clamp(8px,1.1vw,10px);color:rgba(216,183,98,.65);letter-spacing:2px;margin-top:3px;}
+.closing-divider{width:100px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:12px auto;z-index:1;}
+.closing-bas{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(9px,1.3vw,11px);color:rgba(216,183,98,.55);letter-spacing:3px;z-index:1;}
+.closing-year{font-size:clamp(8px,1vw,10px);color:rgba(255,255,255,.3);letter-spacing:2px;margin-top:4px;z-index:1;}
+
+/* ══════════════════════════════════
+   NAV
+══════════════════════════════════ */
+.nav-controls{display:flex;align-items:center;justify-content:space-between;padding:10px 0 4px;}
+.nav-btn{width:44px;height:44px;border-radius:50%;border:2px solid rgba(216,183,98,.5);background:rgba(2,45,105,.4);backdrop-filter:blur(10px);color:var(--gold);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;user-select:none;-webkit-user-select:none;}
+.nav-btn:hover{background:rgba(2,45,105,.7);border-color:var(--gold);transform:scale(1.05);}
+.nav-btn:active{transform:scale(.95);}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+.page-progress{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.page-num{font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif;font-size:clamp(10px,1.5vw,13px);color:rgba(216,183,98,.8);letter-spacing:2px;}
+.progress-bar-wrap{width:200px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;}
+.progress-bar{height:100%;background:linear-gradient(to right,var(--royal),var(--gold));border-radius:2px;transition:width .5s ease;}
+.page-title-small{font-size:clamp(8px,1vw,10px);color:rgba(255,255,255,.4);letter-spacing:1.5px;max-width:220px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.keyboard-hint{font-size:clamp(7px,1vw,9px);color:rgba(255,255,255,.2);letter-spacing:1px;margin-top:3px;text-align:center;}
+@media(max-width:500px){.recipe-body{grid-template-columns:1fr;}.jain-rules{grid-template-columns:1fr;}.eco-strip{grid-template-columns:auto auto;gap:4px 8px;}.eco-separator{display:none;}}
+
+/* ════════════════════════════════════════
+   PAGE NAVIGATOR DRAWER
+════════════════════════════════════════ */
+.nav-open-btn{
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid rgba(216,183,98,.5);
+  background:rgba(2,45,105,.4);backdrop-filter:blur(10px);
+  color:var(--gold);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;
+}
+.nav-open-btn:hover{background:rgba(2,45,105,.75);border-color:var(--gold);transform:scale(1.05);}
+
+/* First/Last jump buttons */
+.jump-btns{display:flex;gap:6px;justify-content:center;margin-top:4px;}
+.jump-btn{
+  padding:4px 12px;border-radius:20px;
+  border:1px solid rgba(216,183,98,.35);
+  background:rgba(2,45,105,.35);backdrop-filter:blur(8px);
+  color:rgba(216,183,98,.8);font-size:10px;cursor:pointer;
+  font-family:Georgia,serif;letter-spacing:1px;
+  transition:all .2s;
+}
+.jump-btn:hover{background:rgba(2,45,105,.7);color:var(--gold);border-color:var(--gold);}
+
+/* Overlay backdrop */
+.drawer-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,5,25,.75);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.drawer-overlay.open{opacity:1;pointer-events:all;}
+
+/* Drawer panel */
+.page-drawer{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);
+  width:min(760px,100vw);max-height:78vh;
+  z-index:600;
+  background:linear-gradient(180deg,#0D1F5C 0%,#020D33 100%);
+  border-radius:20px 20px 0 0;
+  border:1px solid rgba(216,183,98,.25);
+  border-bottom:none;
+  box-shadow:0 -10px 60px rgba(0,0,0,.7);
+  transition:transform .35s cubic-bezier(.32,1,.45,1);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.page-drawer.open{transform:translateX(-50%) translateY(0);}
+
+/* Drawer header */
+.drawer-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px 12px;
+  border-bottom:1px solid rgba(216,183,98,.15);
+  flex-shrink:0;
+}
+.drawer-title{
+  font-family:Georgia,'Palatino Linotype',serif;
+  font-size:13px;color:var(--gold);letter-spacing:3px;font-weight:700;
+}
+.drawer-close{
+  width:30px;height:30px;border-radius:50%;
+  border:1px solid rgba(216,183,98,.3);background:rgba(255,255,255,.05);
+  color:rgba(216,183,98,.7);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.drawer-close:hover{background:rgba(216,183,98,.15);color:var(--gold);}
+
+/* Drawer search bar */
+.drawer-search-wrap{padding:10px 16px 0;flex-shrink:0;}
+.drawer-search{
+  width:100%;padding:8px 14px 8px 34px;
+  border-radius:20px;border:1px solid rgba(216,183,98,.25);
+  background:rgba(255,255,255,.06);
+  color:rgba(255,255,255,.85);font-size:11px;
+  font-family:Georgia,serif;
+  outline:none;position:relative;
+}
+.drawer-search::placeholder{color:rgba(255,255,255,.3);}
+.drawer-search-wrap{position:relative;}
+.drawer-search-icon{
+  position:absolute;left:28px;top:50%;transform:translateY(-50%);
+  font-size:13px;pointer-events:none;color:rgba(216,183,98,.5);
+}
+
+/* Scroll body */
+.drawer-body{
+  overflow-y:auto;padding:10px 14px 20px;flex:1;
+}
+.drawer-body::-webkit-scrollbar{width:3px;}
+.drawer-body::-webkit-scrollbar-thumb{background:rgba(216,183,98,.3);border-radius:2px;}
+
+/* Category sections */
+.dnav-cat{margin-bottom:12px;}
+.dnav-cat-header{
+  font-family:Georgia,'Palatino Linotype',serif;
+  font-size:10px;color:var(--gold);letter-spacing:2px;font-weight:700;
+  padding:6px 8px 4px;
+  border-bottom:1px solid rgba(216,183,98,.15);
+  margin-bottom:6px;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;
+}
+.dnav-cat-line{flex:1;height:1px;background:linear-gradient(to right,rgba(216,183,98,.2),transparent);}
+
+/* Individual page cards */
+.dnav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;}
+.dnav-card{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.04);
+  cursor:pointer;transition:all .2s;
+  position:relative;overflow:hidden;
+}
+.dnav-card:hover{
+  background:rgba(216,183,98,.1);
+  border-color:rgba(216,183,98,.35);
+  transform:translateY(-1px);
+}
+.dnav-card.current{
+  background:rgba(2,45,105,.6);
+  border-color:var(--gold);
+}
+.dnav-card.current::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold);border-radius:3px 0 0 3px;
+}
+.dnav-emoji{font-size:16px;flex-shrink:0;}
+.dnav-info{flex:1;min-width:0;}
+.dnav-num{font-size:8px;color:rgba(216,183,98,.5);letter-spacing:1px;line-height:1;}
+.dnav-name{
+  font-size:10px;color:rgba(255,255,255,.8);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  line-height:1.3;margin-top:2px;font-weight:500;
+}
+.dnav-name-gu{
+  font-family:system-ui,'Noto Sans Gujarati',sans-serif;
+  font-size:10px;color:rgba(255,255,255,.8);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  line-height:1.3;margin-top:2px;
+  display:none;
+}
+.dnav-card.hidden{display:none;}
+
+/* Drawer footer stats */
+.drawer-footer{
+  padding:8px 16px 10px;
+  border-top:1px solid rgba(216,183,98,.1);
+  display:flex;justify-content:center;gap:16px;
+  flex-shrink:0;
+}
+.drawer-stat{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:1px;}
+.drawer-stat span{color:rgba(216,183,98,.6);font-weight:700;}
+
+/* Handle bar at top */
+.drawer-handle{
+  width:36px;height:4px;border-radius:2px;
+  background:rgba(255,255,255,.15);margin:10px auto 0;flex-shrink:0;
+}
+</style>
+
+<script>
+// Safety net: if JS errors, show a message rather than blank screen
+window.onerror = function(msg, url, line) {
+  var d = document.getElementById('pageContent');
+  if (d && !d.innerHTML.trim()) {
+    d.innerHTML = '<div style="padding:40px;text-align:center;font-family:Georgia,serif;color:#022D69"><h2>🫓 Jain Paratha Royal Booklet</h2><p style="margin-top:20px;color:#666">Loading... If blank, try refreshing.</p></div>';
+  }
+  return false;
+};
+</script>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="lang-toggle">
+  <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" id="btnGU" onclick="setLang('gu')">ગુ</button>
+</div>
+<button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
+<div class="jain-indicator">🕊 Jain · Sattvic · Ahimsa</div>
+
+<div class="app">
+  <div class="book-stage">
+    <div class="book-wrap">
+      <div class="book" id="book">
+        <div class="spine"></div>
+        <div class="page-front" id="pageEl"><div class="page-inner" id="pageContent"></div></div>
+        <div class="page-corner" onclick="flipPage(1)"></div>
+      </div>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" onclick="flipPage(-1)">&#8249;</button>
+      <div class="page-progress">
+        <div class="page-num" id="pageNum">1 / 42</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:2.5%"></div></div>
+        <div class="page-title-small" id="pageTitleSmall">Cover</div>
+      </div>
+      <button class="nav-btn" id="nextBtn" onclick="flipPage(1)">&#8250;</button>
+    </div>
+    <div class="jump-btns">
+      <button class="jump-btn" onclick="jumpFirst()">⏮ First</button>
+      <button class="nav-open-btn" onclick="openDrawer()" title="Navigate to any page">☰</button>
+      <button class="jump-btn" onclick="jumpLast()">Last ⏭</button>
+    </div>
+    <div class="keyboard-hint">← → keys · swipe · ☰ all pages · Esc closes</div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// LANGUAGE STATE
+// ═══════════════════════════════════
+let LANG = 'en';
+function setLang(l){
+  LANG=l;
+  document.getElementById('btnEN').className='lang-btn'+(l==='en'?' active':'');
+  document.getElementById('btnGU').className='lang-btn'+(l==='gu'?' active':'');
+  document.querySelectorAll('.cover-gu-title,.recipe-name-gu,.div-cat-name-gu').forEach(el=>el.style.display=l==='gu'?'block':'none');
+  document.querySelectorAll('.cover-title,.recipe-name,.div-cat-name').forEach(el=>el.style.display=l==='gu'?'none':'block');
+  renderPage(currentPage);
+}
+
+// ═══════════════════════════════════
+// RECIPE DATABASE
+// co2g = grams CO2e per serving (ingredients + cooking gas, plant-based)
+// gasMin = approximate cooking gas minutes
+// giveBack = specific giving-back action
+// References: Poore & Nemecek (2018) Science 360:987-992;
+//             FAO GLEAM livestock emissions data;
+//             EPA LPG emission factor 2.95 kgCO2e/kg LPG; 46 MJ/kg LPG
+// ═══════════════════════════════════
+const RECIPES=[
+  {id:1,name:'Palak Paratha',nameGu:'પાલક પરાઠા',emoji:'🥬',
+   cat:'🌿 Leafy & Herb',catColor:'#2E7D32',
+   desc:'Iron-rich spinach kneaded into golden wheat dough — nature\'s most nourishing flatbread.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Fresh spinach (blanched & pureed)',a1:'40g',a2:'80g',a4:'160g'},
+     {name:'Ghee (for cooking)',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Carom seeds (ajwain)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Green chilli (optional)',a1:'½',a2:'1',a4:'2'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+   ],
+   method:['Blanch spinach 2 min; drain, cool, blend smooth.','Combine flour, ajwain, salt. Add spinach puree; knead into smooth dough. Rest 15 min.','Divide into balls. Roll each into 6–7 inch disc.','Heat tawa on medium-high. Cook 1–2 min until bubbles form.','Flip, apply ½ tsp ghee, press gently; flip again with ghee.','Cook until golden-brown. Serve hot with curd or pickle.'],
+   nutrition:{cal:220,protein:7,carbs:38,fat:5,fiber:4,iron:'2.8mg'},
+   tip:'Squeeze spinach well after blanching to prevent sticky dough.',
+   ytQuery:'jeenal+kitchen+palak+paratha+jain',ytChannel:"Jeenal's Kitchen",
+   co2g:95,gasMin:5,
+   giveBack:'🌱 Grow spinach microgreens at home in a tray. One small tray absorbs ~5g CO₂/month and provides 3–4 harvests.',
+   co2Note:'~95g CO₂e (vs ~850g for chicken curry equiv. — 89% lower)'
+  },
+  {id:2,name:'Methi Paratha',nameGu:'મેથી પરાઠા',emoji:'🌿',
+   cat:'🌿 Leafy & Herb',catColor:'#2E7D32',
+   desc:'Slightly bitter fenugreek leaves deliver deeply aromatic, digestive-friendly flatbread.',
+   difficulty:'Easy',prepTime:'10 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Fresh methi leaves',a1:'50g',a2:'100g',a4:'200g'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Turmeric powder',a1:'⅛ tsp',a2:'¼ tsp',a4:'½ tsp'},
+     {name:'Green chilli (chopped)',a1:'½',a2:'1',a4:'2'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+   ],
+   method:['Wash and finely chop fresh methi leaves.','Mix flour, turmeric, salt. Add methi and chilli; rub in 1 tsp ghee.','Knead into firm dough using minimal water. Rest 10 min.','Divide and roll into 6-inch circles.','Cook on medium tawa; flip and apply ghee on both sides.','Press gently with spatula. Serve with curd or lassi.'],
+   nutrition:{cal:210,protein:7,carbs:36,fat:4,fiber:5,iron:'3.1mg'},
+   tip:'Rub salt on methi for 5 min and squeeze out bitter liquid for milder taste.',
+   ytQuery:'sheetal+kitchen+methi+paratha+recipe',ytChannel:"Sheetal's Kitchen",
+   co2g:88,gasMin:5,
+   giveBack:'🪴 Grow methi in a pot on your windowsill. 30-day cycle, no pesticides, zero food miles.',
+   co2Note:'~88g CO₂e (vs ~750g lamb equivalent — 88% lower)'
+  },
+  {id:3,name:'Pudina Paratha',nameGu:'પુદીના પરાઠા',emoji:'🌱',
+   cat:'🌿 Leafy & Herb',catColor:'#2E7D32',
+   desc:'Fresh mint-infused wheat flatbread — cooling, fragrant, perfect for summer lunches.',
+   difficulty:'Easy',prepTime:'10 min',cookTime:'15 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Fresh mint leaves (chopped)',a1:'25g',a2:'50g',a4:'100g'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Cumin powder',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Lemon juice',a1:'½ tsp',a2:'1 tsp',a4:'2 tsp'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+   ],
+   method:['Blend mint with 2–3 tbsp water into coarse paste.','Combine flour, cumin, salt. Add mint paste and lemon juice.','Knead into smooth green dough. Rest 15 min.','Roll into 6-inch rounds with light dusting flour.','Cook on medium-hot tawa with ghee until golden.','Serve with yogurt-mint chutney.'],
+   nutrition:{cal:205,protein:6,carbs:36,fat:4,fiber:3,iron:'1.5mg'},
+   tip:'Add a pinch of black salt for chaati-style flavour. Best with mango chutney.',
+   ytQuery:'pudina+paratha+jain+recipe+hindi',ytChannel:"Hebbars Kitchen",
+   co2g:85,gasMin:4,
+   giveBack:'🌿 Mint is the easiest herb to grow. One pot of mint absorbs CO₂ year-round and acts as a natural pest repellent.',
+   co2Note:'~85g CO₂e (vs ~1,100g beef equivalent — 92% lower)'
+  },
+  {id:4,name:'Sarson Paratha',nameGu:'સરસોં પરાઠા',emoji:'🌾',
+   cat:'🌿 Leafy & Herb',catColor:'#2E7D32',
+   desc:'Mustard greens flatbread — Punjab winter tradition reinvented for Jain kitchens.',
+   difficulty:'Medium',prepTime:'20 min',cookTime:'25 min',
+   ingredients:[
+     {name:'Mustard greens (blanched)',a1:'80g',a2:'160g',a4:'320g'},
+     {name:'Whole wheat flour',a1:'50g',a2:'100g',a4:'200g'},
+     {name:'Makki (cornmeal) flour',a1:'25g',a2:'50g',a4:'100g'},
+     {name:'Ginger (grated)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee (generous)',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+   ],
+   method:['Blanch mustard greens 3 min; drain and chop fine or blend coarsely.','Mix wheat and makki flour, salt, ginger. Add greens; knead into firm dough.','Rest 10 min. Dough will be slightly coarse — that\'s correct.','Roll gently with fingers into 5-inch thick discs.','Cook on medium tawa with generous ghee.','Serve with white butter, jaggery, and lassi.'],
+   nutrition:{cal:240,protein:7,carbs:37,fat:8,fiber:5,iron:'3.5mg'},
+   tip:'Use warm water while kneading makki dough to prevent cracking.',
+   ytQuery:'sarson+paratha+jain+punjabi+recipe',ytChannel:"Ranveer Brar",
+   co2g:102,gasMin:7,
+   giveBack:'♻️ Compost the blanching water from mustard greens — it is rich in glucosinolates and makes excellent plant fertilizer.',
+   co2Note:'~102g CO₂e (vs ~900g pork equivalent — 89% lower)'
+  },
+  {id:5,name:'Curry Leaf & Coconut Paratha',nameGu:'કઢી પત્તા અને નાળિયેર પરાઠા',emoji:'🥥',
+   cat:'🌿 Leafy & Herb',catColor:'#2E7D32',
+   desc:'South Indian inspiration — fragrant curry leaves and fresh coconut create an aromatic flatbread.',
+   difficulty:'Easy',prepTime:'12 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Fresh coconut (grated)',a1:'2 tbsp',a2:'4 tbsp',a4:'8 tbsp'},
+     {name:'Curry leaves (fresh, torn)',a1:'12',a2:'24',a4:'48'},
+     {name:'Green chilli (chopped)',a1:'½',a2:'1',a4:'2'},
+     {name:'Coconut oil or ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+   ],
+   method:['Dry-roast curry leaves 30 sec; cool and crush roughly.','Mix flour, coconut, curry leaves, chilli, and salt.','Knead into soft fragrant dough. Rest 10 min.','Roll into 6-inch circles with coconut texture.','Cook with coconut oil or ghee for authentic flavour.','Serve with coconut chutney or sambar.'],
+   nutrition:{cal:245,protein:6,carbs:35,fat:9,fiber:4,iron:'1.2mg'},
+   tip:'Use freshest curry leaves — dried ones lose fragrance. Asafoetida in the dough adds depth.',
+   ytQuery:'curry+leaf+coconut+paratha+jain+south+indian',ytChannel:"Hebbars Kitchen",
+   co2g:110,gasMin:5,
+   giveBack:'🌴 Plant a curry leaf tree in a pot — it lives 10+ years, produces hundreds of leaves annually, and sequesters CO₂ continuously.',
+   co2Note:'~110g CO₂e (coconut slightly higher due to transport)'
+  },
+  {id:6,name:'Paneer Paratha',nameGu:'પનીર પરાઠા',emoji:'🧀',
+   cat:'🧀 Protein-Rich',catColor:'#E65100',
+   desc:'The king of stuffed parathas — fresh cottage cheese spiced to perfection in golden wheat.',
+   difficulty:'Medium',prepTime:'20 min',cookTime:'25 min',
+   ingredients:[
+     {name:'Whole wheat flour (dough)',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Fresh paneer (grated)',a1:'50g',a2:'100g',a4:'200g'},
+     {name:'Green chilli (minced)',a1:'½',a2:'1',a4:'2'},
+     {name:'Coriander leaves (chopped)',a1:'1 tbsp',a2:'2 tbsp',a4:'4 tbsp'},
+     {name:'Chaat masala',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Make soft wheat dough with water and pinch of salt. Rest 15 min.','Grate paneer finely; mix with chilli, coriander, chaat masala, salt.','Flatten dough, place 1–1.5 tbsp filling in centre.','Pull edges up and seal tightly. Press gently; roll into 7-inch disc.','Cook on hot tawa — medium heat. Apply ghee both sides.','Cook until golden and slightly crisp. Serve with white butter and pickle.'],
+   nutrition:{cal:335,protein:14,carbs:38,fat:15,fiber:3,iron:'1.8mg'},
+   tip:'Keep paneer filling dry — wet filling tears the dough. Chill filling 10 min before rolling.',
+   ytQuery:'paneer+paratha+jain+recipe+stuffed',ytChannel:"Jeenal's Kitchen",
+   co2g:218,gasMin:6,
+   giveBack:'🐄 Buy paneer from local cooperative dairies. Locally-sourced dairy has 40–60% lower transport emissions than packaged supermarket paneer.',
+   co2Note:'~218g CO₂e (dairy raises footprint; vs ~2,400g beef burger — 91% lower)'
+  },
+  {id:7,name:'Cheese Paratha',nameGu:'ચીઝ પરાઠા',emoji:'🫕',
+   cat:'🧀 Protein-Rich',catColor:'#E65100',
+   desc:'Gooey melted cheese inside crispy wheat — every bite pulls into stretchy, cheesy perfection.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Mozzarella or processed cheese',a1:'40g',a2:'80g',a4:'160g'},
+     {name:'Chilli flakes',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Mixed herbs',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee or butter',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+   ],
+   method:['Make soft dough. Rest 10 min.','Grate or crumble cheese; mix with chilli flakes and herbs.','Refrigerate stuffed balls 5 min before rolling for firm cheese.','Roll very gently to 6-inch disc.','Cook on medium heat with butter/ghee. Cheese will melt and may bubble at edges.','Serve immediately. Best with ketchup or mint chutney.'],
+   nutrition:{cal:315,protein:12,carbs:37,fat:13,fiber:3,iron:'1.4mg'},
+   tip:'Use chilled cheese — room temperature melts too fast and escapes dough.',
+   ytQuery:'cheese+paratha+recipe+kids',ytChannel:"Sheetal's Kitchen",
+   co2g:225,gasMin:5,
+   giveBack:'🌾 Choose organic wheat flour — organic farming sequesters 10–20% more CO₂ in soil than conventional, per ICROFS studies.',
+   co2Note:'~225g CO₂e (dairy-intensive)'
+  },
+  {id:8,name:'Tofu & Capsicum Paratha',nameGu:'ટોફુ અને કૅપ્સિકમ પરાઠા',emoji:'🫑',
+   cat:'🧀 Protein-Rich',catColor:'#E65100',
+   desc:'High-protein tofu meets sweet bell pepper — a modern, light fusion paratha for health-conscious cooks.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Firm tofu (crumbled)',a1:'50g',a2:'100g',a4:'200g'},
+     {name:'Red/yellow capsicum (fine diced)',a1:'30g',a2:'60g',a4:'120g'},
+     {name:'Mixed herbs / Italian seasoning',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Black pepper',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Olive oil or ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Press tofu between paper towels to remove excess moisture. Crumble finely.','Dice capsicum very fine; mix with tofu, herbs, pepper, salt.','Make soft wheat dough; rest 15 min.','Stuff dough balls; seal and roll to 7-inch rounds.','Cook on medium-hot tawa with olive oil or ghee until golden.','Serve with hummus, Greek yogurt dip, or mint chutney.'],
+   nutrition:{cal:270,protein:11,carbs:37,fat:8,fiber:4,iron:'2.0mg'},
+   tip:'Extra-firm tofu gives the best results. Add lemon juice to filling for brightness.',
+   ytQuery:'tofu+paratha+healthy+recipe',ytChannel:"Hebbars Kitchen",
+   co2g:112,gasMin:6,
+   giveBack:'🫘 Soya/tofu produces just 1–2 kg CO₂e/kg vs 27 kg for beef (Oxford, 2018). Choosing tofu over paneer saves ~100g CO₂ per paratha.',
+   co2Note:'~112g CO₂e (one of the lowest — tofu is ultra-low-carbon protein)'
+  },
+  {id:9,name:'Soya Keema Paratha',nameGu:'સોયા કીમા પરાઠા',emoji:'🫘',
+   cat:'🧀 Protein-Rich',catColor:'#E65100',
+   desc:'Textured soy protein spiced like keema — a hearty, plant-based paratha with meaty texture.',
+   difficulty:'Medium',prepTime:'20 min',cookTime:'25 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Soya granules (soaked 15 min)',a1:'30g',a2:'60g',a4:'120g'},
+     {name:'Tomato (finely chopped)',a1:'1 small',a2:'2 small',a4:'4 small'},
+     {name:'Coriander-cumin powder',a1:'½ tsp',a2:'1 tsp',a4:'2 tsp'},
+     {name:'Garam masala',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Soak soya granules in hot water 15 min; drain and squeeze completely dry.','Sauté tomato in ½ tsp ghee; add soya, spices and salt. Cook 5 min until dry.','Cool completely — dry filling is key.','Stuff wheat dough; seal well; roll gently.','Cook on medium heat with ghee, pressing gently with spatula.','Serve with thick curd, pickle, and buttermilk.'],
+   nutrition:{cal:295,protein:16,carbs:40,fat:6,fiber:6,iron:'3.2mg'},
+   tip:'Squeeze soya granules very dry before cooking. Add amchur powder for tangy depth.',
+   ytQuery:'soya+keema+paratha+recipe+jain',ytChannel:"Jeenal's Kitchen",
+   co2g:108,gasMin:8,
+   giveBack:'🌱 Soya cultivation fixes nitrogen in soil, reducing need for synthetic fertilizer. One kg soya removes up to 90g of nitrogen from the atmosphere naturally.',
+   co2Note:'~108g CO₂e (soya protein = 98% lower carbon than mutton per serving)'
+  },
+  {id:10,name:'Besan Paratha',nameGu:'બેસન પરાઠા',emoji:'🌻',
+   cat:'🧀 Protein-Rich',catColor:'#E65100',
+   desc:'Roasted chickpea flour stuffing with aromatic spices — crispy, nutty, deeply satisfying.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour (dough)',a1:'60g',a2:'120g',a4:'240g'},
+     {name:'Besan (chickpea flour, roasted)',a1:'30g',a2:'60g',a4:'120g'},
+     {name:'Ghee (in filling)',a1:'1 tsp',a2:'2 tsp',a4:'4 tsp'},
+     {name:'Red chilli powder',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Cumin seeds (roasted)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee (cooking)',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Dry-roast besan on low heat, stirring constantly, until fragrant golden — 5–7 min.','Mix roasted besan with ghee, chilli, cumin, coriander, salt. Should be crumbly.','Make soft wheat dough. Rest 10 min.','Stuff generous besan mix into dough balls; seal and roll to 6-inch rounds.','Cook on medium-hot tawa with ghee. Press gently.','Serve with curd and raw mango pickle.'],
+   nutrition:{cal:285,protein:10,carbs:39,fat:9,fiber:5,iron:'2.4mg'},
+   tip:'Roasting besan until golden eliminates raw taste. Don\'t over-stuff — besan expands slightly.',
+   ytQuery:'besan+paratha+recipe+stuffed',ytChannel:"Sheetal's Kitchen",
+   co2g:118,gasMin:8,
+   giveBack:'🌿 Chickpeas are nitrogen-fixing legumes. Buying chickpea flour supports farming that actively improves soil health and reduces need for chemical fertilizer.',
+   co2Note:'~118g CO₂e (legume protein — chickpea has just 0.9 kg CO₂e/kg)'
+  },
+  {id:11,name:'Gobi Paratha',nameGu:'ગોભી પરાઠા',emoji:'🥦',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Grated spiced cauliflower — the timeless classic that defines Punjabi breakfast culture.',
+   difficulty:'Medium',prepTime:'20 min',cookTime:'25 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Cauliflower (grated)',a1:'80g',a2:'160g',a4:'320g'},
+     {name:'Green chilli (minced)',a1:'½',a2:'1',a4:'2'},
+     {name:'Coriander powder',a1:'½ tsp',a2:'1 tsp',a4:'2 tsp'},
+     {name:'Coriander leaves (chopped)',a1:'1 tbsp',a2:'2 tbsp',a4:'4 tbsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Grate cauliflower finely. Salt lightly, rest 5 min; squeeze out ALL moisture.','Mix dry cauliflower with chilli, coriander powder, cumin, coriander leaves.','Make soft dough. Rest 15 min.','Fill, seal and carefully roll to 7-inch discs.','Cook on hot tawa with generous ghee; press firmly to cook cauliflower through.','Serve with white butter, mango achaar, and sweet lassi.'],
+   nutrition:{cal:250,protein:8,carbs:42,fat:5,fiber:5,iron:'1.6mg'},
+   tip:'Squeezing moisture from cauliflower is the secret. Grated ginger adds phenomenal flavour.',
+   ytQuery:'gobi+paratha+jain+recipe',ytChannel:"Jeenal's Kitchen",
+   co2g:105,gasMin:6,
+   giveBack:'🥦 Cauliflower leaves are edible — use them in sabzi or compost them. Zero-waste cooking reduces overall household food carbon by up to 15%.',
+   co2Note:'~105g CO₂e (cauliflower = 0.4 kg CO₂e/kg, one of the most climate-friendly crops)'
+  },
+  {id:12,name:'Matar Paratha',nameGu:'મટર પરાઠા',emoji:'🫛',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Crushed sweet green peas with cumin and chilli — bright, fresh, and completely irresistible.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Green peas (fresh or frozen)',a1:'60g',a2:'120g',a4:'240g'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Green chilli (minced)',a1:'½',a2:'1',a4:'2'},
+     {name:'Chaat masala',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Boil peas 3 min; drain and coarsely crush — keep some texture.','Mix with cumin, chilli, chaat masala, coriander, and salt.','Make soft dough. Rest 15 min.','Stuff dough with matar filling; roll gently to 6-inch rounds.','Cook on hot tawa with ghee on both sides.','Serve with mint-coriander chutney and salted butter.'],
+   nutrition:{cal:260,protein:9,carbs:44,fat:4,fiber:6,iron:'1.8mg'},
+   tip:'Use fresh peas in season for sweetness. Frozen work well too. Small piece of ginger adds depth.',
+   ytQuery:'matar+paratha+recipe+green+peas',ytChannel:"Hebbars Kitchen",
+   co2g:96,gasMin:5,
+   giveBack:'🌱 Peas are nitrogen-fixing legumes. Growing them in your kitchen garden actively removes nitrogen from air and enriches soil — carbon sequestration in action.',
+   co2Note:'~96g CO₂e (peas fix atmospheric nitrogen — net climate benefit)'
+  },
+  {id:13,name:'Corn & Cheese Paratha',nameGu:'મકાઈ અને ચીઝ પરાઠા',emoji:'🌽',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Sweet corn kernels with melted cheese — an indulgent, crowd-pleasing paratha all ages adore.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Sweet corn kernels (boiled)',a1:'50g',a2:'100g',a4:'200g'},
+     {name:'Cheese (mozzarella or cheddar)',a1:'25g',a2:'50g',a4:'100g'},
+     {name:'Chilli flakes',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Mixed herbs',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Butter or ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Boil or use canned corn. Drain; lightly crush half the kernels.','Mix corn, grated cheese, chilli flakes, herbs, and salt.','Make soft dough; rest 10 min.','Chill filling 5 min. Stuff, seal, roll gently.','Cook on medium heat with butter. The cheese will bubble at edges.','Serve hot with ketchup, salsa, or green chutney.'],
+   nutrition:{cal:305,protein:10,carbs:45,fat:10,fiber:4,iron:'1.3mg'},
+   tip:'Half-crush the corn for better texture and binding. Lemon juice brightens the filling.',
+   ytQuery:'corn+cheese+paratha+recipe',ytChannel:"Sheetal's Kitchen",
+   co2g:195,gasMin:5,
+   giveBack:'🌽 Buy seasonal local corn — in-season, locally-grown corn has up to 70% lower transport carbon than imported out-of-season produce.',
+   co2Note:'~195g CO₂e (cheese raises footprint; still 85% below processed meat equivalent)'
+  },
+  {id:14,name:'Capsicum Paratha',nameGu:'કૅપ્સિકમ પરાઠા',emoji:'🫑',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Vibrant bell peppers — red, yellow, green — finely spiced for a colourful, crunchy stuffed flatbread.',
+   difficulty:'Easy',prepTime:'12 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Mixed capsicum (fine diced)',a1:'70g',a2:'140g',a4:'280g'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Chaat masala',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Garam masala',a1:'⅛ tsp',a2:'¼ tsp',a4:'½ tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Dice capsicum into 3–4mm pieces. Pat dry with kitchen towel.','Mix capsicum with cumin, chaat masala, garam masala, and salt.','Make soft wheat dough. Rest 15 min.','Stuff generously; seal well. Roll to 6–7 inch disc.','Cook on hot tawa with ghee.','Serve with yogurt dip or green chutney.'],
+   nutrition:{cal:228,protein:7,carbs:41,fat:4,fiber:5,iron:'1.4mg'},
+   tip:'Use three-colour capsicum for visual impact. Remove seeds completely to prevent sogginess.',
+   ytQuery:'capsicum+paratha+recipe+jain+easy',ytChannel:"Jeenal's Kitchen",
+   co2g:92,gasMin:5,
+   giveBack:'🫑 Bell peppers are easily grown in pots. One capsicum plant produces 15–20 fruits, requires no pesticides indoors, and sequesters CO₂ continuously.',
+   co2Note:'~92g CO₂e (bell pepper produces just 0.3 kg CO₂e/kg — climate champion)'
+  },
+  {id:15,name:'Lauki Paratha',nameGu:'લૌકી પરાઠા',emoji:'🥒',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Bottle gourd kneaded into the dough — the most digestive, light, and cooling paratha in the repertoire.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Lauki (bottle gourd, grated)',a1:'60g',a2:'120g',a4:'240g'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Green chilli (minced)',a1:'½',a2:'1',a4:'2'},
+     {name:'Coriander leaves',a1:'1 tbsp',a2:'2 tbsp',a4:'4 tbsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Peel and grate lauki. Salt lightly; squeeze water into a bowl (keep it!).','Mix flour with grated lauki, cumin, chilli, coriander, and salt.','Knead using the reserved lauki water — usually no extra water needed.','Rest 15 min. Dough will be soft and smooth.','Roll into 6-inch discs. No separate stuffing needed — lauki is in the dough.','Cook on medium tawa with ghee. Serve with curd or sambharo.'],
+   nutrition:{cal:200,protein:6,carbs:38,fat:3,fiber:4,iron:'1.1mg'},
+   tip:'Lauki water is medicinal — use it in the dough. Excellent for digestion.',
+   ytQuery:'lauki+paratha+bottle+gourd+recipe',ytChannel:"Hebbars Kitchen",
+   co2g:87,gasMin:5,
+   giveBack:'🌱 Lauki vines absorb significantly more CO₂ than they generate — a single vine can produce 20+ gourds per season. Grow one on your balcony.',
+   co2Note:'~87g CO₂e (lauki is 95% water — minimal resource intensity)'
+  },
+  {id:16,name:'Tinda Paratha',nameGu:'તીન્ડા પરાઠા',emoji:'🫚',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Apple gourd stuffed paratha — mild, hydrating, wonderfully spiced with coriander and cumin.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Tinda / apple gourd (grated)',a1:'70g',a2:'140g',a4:'280g'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Coriander powder',a1:'½ tsp',a2:'1 tsp',a4:'2 tsp'},
+     {name:'Green chilli (optional)',a1:'½',a2:'1',a4:'2'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Peel and grate tinda. Salt lightly; squeeze moisture out after 5 min.','Mix grated tinda with cumin, coriander powder, chilli, and salt.','Make soft wheat dough; rest 15 min.','Stuff tinda mix into dough; seal and roll into 6-inch discs.','Cook on medium-hot tawa with ghee.','Serve with curd, pickled chilli, or tomato chutney.'],
+   nutrition:{cal:215,protein:6,carbs:40,fat:4,fiber:4,iron:'1.2mg'},
+   tip:'Tinda is 90% water — remove moisture thoroughly to prevent soggy paratha.',
+   ytQuery:'tinda+paratha+recipe+apple+gourd',ytChannel:"Sheetal's Kitchen",
+   co2g:90,gasMin:5,
+   giveBack:'💧 Tinda grows in low-water conditions. Supporting local tinda farmers promotes drought-resistant agriculture — critical for climate resilience.',
+   co2Note:'~90g CO₂e (low-water crop, very low carbon intensity)'
+  },
+  {id:17,name:'Zucchini & Mint Paratha',nameGu:'ઝૂકિની અને ફૂદીના પરાઠા',emoji:'🫛',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Continental zucchini meets Indian mint — fresh, delicate, and sophisticatedly fusion.',
+   difficulty:'Easy',prepTime:'12 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Zucchini (grated, water squeezed)',a1:'60g',a2:'120g',a4:'240g'},
+     {name:'Fresh mint leaves (chopped)',a1:'15g',a2:'30g',a4:'60g'},
+     {name:'Lemon zest',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Black pepper (fresh ground)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Olive oil or ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Grate zucchini, salt generously, rest 5 min, then squeeze firmly.','Mix with mint, lemon zest, pepper, and salt.','Knead into wheat flour dough. The zucchini replaces most water.','Rest 10 min. Roll into 6-inch rounds.','Cook with olive oil or ghee on medium heat.','Serve with tzatziki, hummus, or mint chutney.'],
+   nutrition:{cal:212,protein:7,carbs:38,fat:4,fiber:4,iron:'1.4mg'},
+   tip:'Zucchini must be squeezed very dry. Drizzle lemon juice just before serving.',
+   ytQuery:'zucchini+mint+paratha+fusion+recipe',ytChannel:"Hebbars Kitchen",
+   co2g:93,gasMin:5,
+   giveBack:'🌿 Zucchini grows abundantly in small spaces. One plant can produce 6–10 kg of zucchini per season — plant one in a large pot for zero-food-mile cooking.',
+   co2Note:'~93g CO₂e (zucchini has one of the lowest crop footprints: ~0.3 kg CO₂e/kg)'
+  },
+  {id:18,name:'Broccoli & Paneer Paratha',nameGu:'બ્રોકોલી અને પનીર પરાઠા',emoji:'🥦',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Blanched broccoli and fresh paneer — a power-packed, nutrition-dense stuffed paratha.',
+   difficulty:'Medium',prepTime:'20 min',cookTime:'22 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Broccoli (blanched, fine chopped)',a1:'40g',a2:'80g',a4:'160g'},
+     {name:'Paneer (crumbled)',a1:'30g',a2:'60g',a4:'120g'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Black pepper',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Blanch broccoli 2 min; cool in ice water. Chop very fine.','Mix broccoli, crumbled paneer, cumin, pepper and salt.','Make soft dough; rest 15 min.','Stuff, seal carefully; roll gently to 6-inch rounds.','Cook on medium heat with ghee.','Serve with mint yogurt dip or Manchurian sauce.'],
+   nutrition:{cal:290,protein:13,carbs:39,fat:11,fiber:4,iron:'2.2mg'},
+   tip:'Blanch not overcook the broccoli — it should retain colour and bite.',
+   ytQuery:'broccoli+paneer+paratha+recipe+healthy',ytChannel:"Jeenal's Kitchen",
+   co2g:175,gasMin:6,
+   giveBack:'🥦 Broccoli uses its entire plant as food — use stems, leaves, stalks in soup or sabzi. Stem-to-leaf use reduces food waste, a key driver of food system emissions.',
+   co2Note:'~175g CO₂e (paneer adds dairy footprint; broccoli itself is ultra-low: 0.4 kg CO₂e/kg)'
+  },
+  {id:19,name:'Raw Papaya Paratha',nameGu:'કાચા ઢઢૂ પરાઠા',emoji:'🫐',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Grated raw papaya — enzymatic, digestive, subtly sweet — makes for a uniquely healing paratha.',
+   difficulty:'Medium',prepTime:'18 min',cookTime:'22 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Raw papaya (peeled, grated)',a1:'70g',a2:'140g',a4:'280g'},
+     {name:'Ginger (grated)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Cumin powder',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Coriander leaves',a1:'1 tbsp',a2:'2 tbsp',a4:'4 tbsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Peel raw papaya (wear gloves — sap irritates skin). Grate finely.','Salt grated papaya; rest 5 min. Squeeze very firmly.','Mix with ginger, cumin, coriander, pinch of turmeric.','Make wheat dough; rest 15 min. Stuff and roll into 6-inch discs.','Cook on medium tawa with ghee until golden on both sides.','Serve with coconut or tamarind-date chutney.'],
+   nutrition:{cal:222,protein:6,carbs:42,fat:4,fiber:4,iron:'1.1mg'},
+   tip:'Use fully green papaya. Raw papaya has digestive enzymes — excellent for gut health.',
+   ytQuery:'raw+papaya+paratha+recipe',ytChannel:"Hebbars Kitchen",
+   co2g:94,gasMin:6,
+   giveBack:'🌴 Papaya trees grow quickly in tropical gardens and balconies. One tree absorbs ~21 kg CO₂/year and produces fruit for 3–4 years.',
+   co2Note:'~94g CO₂e (tropical fruit, low farming input required)'
+  },
+  {id:20,name:'Pumpkin Paratha',nameGu:'કોળા પરાઠા',emoji:'🎃',
+   cat:'🥦 Vegetable-Stuffed',catColor:'#1565C0',
+   desc:'Mildly sweet red pumpkin kneaded into golden wheat dough — autumnal, nutritious, beautifully coloured.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'60g',a2:'120g',a4:'240g'},
+     {name:'Red pumpkin (steamed, mashed)',a1:'70g',a2:'140g',a4:'280g'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ginger (grated)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Red chilli powder',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Steam pumpkin until very tender. Mash smoothly — no lumps.','Mix pumpkin mash with flour, cumin, ginger, chilli, and salt.','Knead into dough — no extra water needed. Rest 10 min.','Dough will be gorgeously orange. Roll into 6-inch rounds.','Cook on medium tawa with ghee. Natural sugars caramelise for golden spots.','Serve with green chutney, curd, or white butter.'],
+   nutrition:{cal:218,protein:6,carbs:41,fat:4,fiber:4,iron:'1.3mg'},
+   tip:'Red pumpkin gives best colour and sweetness. Loaded with beta-carotene.',
+   ytQuery:'pumpkin+paratha+recipe+kaddu',ytChannel:"Sheetal's Kitchen",
+   co2g:97,gasMin:7,
+   giveBack:'🎃 Pumpkin seeds are edible — roast them as a snack. Pumpkin peels compost excellently and enrich soil with phosphorus and potassium.',
+   co2Note:'~97g CO₂e (pumpkin: 0.4 kg CO₂e/kg; very efficient use of land and water)'
+  },
+  {id:21,name:'Lachha Paratha',nameGu:'લાછ્છા પરાઠા',emoji:'🫓',
+   cat:'🌾 Flour & Grain',catColor:'#6A1B9A',
+   desc:'Layered, flaky, buttery masterpiece — countless thin layers create the ultimate crispy-yet-soft texture.',
+   difficulty:'Medium',prepTime:'20 min',cookTime:'25 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'80g',a2:'160g',a4:'320g'},
+     {name:'Ghee (in dough)',a1:'1 tsp',a2:'2 tsp',a4:'4 tsp'},
+     {name:'Ghee (for layers)',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Warm water',a1:'as needed',a2:'as needed',a4:'as needed'},
+     {name:'Ghee (cooking)',a1:'1 tsp',a2:'2 tsp',a4:'4 tsp'},
+   ],
+   method:['Make semi-stiff dough with flour, 1 tsp ghee, salt and warm water. Rest 20 min.','Roll into thin large rectangle. Brush generously with melted ghee; dust with flour.','Fold into pleats (like a fan) lengthwise; then coil pleated strip into a circle.','Press gently and re-roll into 6-inch disc. Layers will be visible.','Cook on medium-hot tawa with ghee; press gently with crumpled foil.','Crush between palms immediately after cooking to separate layers dramatically.'],
+   nutrition:{cal:275,protein:7,carbs:39,fat:10,fiber:3,iron:'1.5mg'},
+   tip:'More layers = flakier result. Rest dough twice (before and after coiling) for better layering.',
+   ytQuery:'lachha+paratha+recipe+layered+flaky',ytChannel:"Ranveer Brar",
+   co2g:128,gasMin:7,
+   giveBack:'🌾 Choose stone-ground whole wheat flour from traditional mills — stone-grinding uses 60% less energy than industrial roller milling.',
+   co2Note:'~128g CO₂e (higher ghee use slightly raises footprint; still plant-based)'
+  },
+  {id:22,name:'Missi Paratha',nameGu:'મિસ્સી પરાઠા',emoji:'🌼',
+   cat:'🌾 Flour & Grain',catColor:'#6A1B9A',
+   desc:'Wheat and chickpea flour blend with ajwain and kasuri methi — protein-rich, aromatic, deeply satisfying.',
+   difficulty:'Easy',prepTime:'12 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'50g',a2:'100g',a4:'200g'},
+     {name:'Besan (chickpea flour)',a1:'25g',a2:'50g',a4:'100g'},
+     {name:'Ajwain (carom seeds)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Kasuri methi (dried)',a1:'½ tsp',a2:'1 tsp',a4:'2 tsp'},
+     {name:'Turmeric',a1:'⅛ tsp',a2:'¼ tsp',a4:'½ tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Mix both flours with ajwain, kasuri methi, turmeric, and salt.','Rub in 1 tsp ghee. Knead into semi-stiff dough with warm water. Rest 10 min.','Roll into 6-inch rounds — slightly thicker than regular paratha.','Cook on medium heat — besan chars quickly, so watch carefully.','Apply ghee on both sides. Cook until deep golden-brown spots appear.','Serve with white butter, jaggery, raita, or mango pickle.'],
+   nutrition:{cal:258,protein:9,carbs:39,fat:7,fiber:5,iron:'2.6mg'},
+   tip:'Medium-low heat is key. Missi paratha freezes beautifully — make a batch for later.',
+   ytQuery:'missi+paratha+recipe+besan+wheat',ytChannel:"Hebbars Kitchen",
+   co2g:115,gasMin:6,
+   giveBack:'🌾 Blending chickpea flour into wheat reduces the carbon intensity of each paratha — chickpeas fix 80 kg nitrogen/hectare, lowering synthetic fertilizer demand.',
+   co2Note:'~115g CO₂e (chickpea+wheat blend is nutritionally dense per gram CO₂)'
+  },
+  {id:23,name:'Multigrain Paratha',nameGu:'મલ્ટિગ્રેઈન પરાઠા',emoji:'🌾',
+   cat:'🌾 Flour & Grain',catColor:'#6A1B9A',
+   desc:'Four ancient grains in one — wheat, jowar, bajra, ragi — a nutritional powerhouse with earthy depth.',
+   difficulty:'Easy',prepTime:'10 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Wheat flour',a1:'35g',a2:'70g',a4:'140g'},
+     {name:'Jowar (sorghum) flour',a1:'20g',a2:'40g',a4:'80g'},
+     {name:'Bajra (pearl millet) flour',a1:'15g',a2:'30g',a4:'60g'},
+     {name:'Ragi (finger millet) flour',a1:'10g',a2:'20g',a4:'40g'},
+     {name:'Ajwain seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Mix all four flours with ajwain, salt, and 1 tsp ghee.','Add warm water gradually; knead into smooth dough. Rest at least 20 min.','Divide into small balls; roll to 5–6 inch discs.','Cook on medium heat with ghee. Multigrain browns faster — watch carefully.','Serve with any chutney, curd, or daal for a complete balanced meal.'],
+   nutrition:{cal:235,protein:8,carbs:41,fat:5,fiber:6,iron:'2.8mg'},
+   tip:'Higher wheat ratio makes rolling easier. For Jain fasting use rajgira + rock salt.',
+   ytQuery:'multigrain+paratha+healthy+recipe',ytChannel:"Sheetal's Kitchen",
+   co2g:101,gasMin:6,
+   giveBack:'🌾 Jowar, bajra and ragi are drought-resistant crops requiring minimal irrigation — up to 80% less water than wheat. Choosing millets directly supports climate-resilient agriculture.',
+   co2Note:'~101g CO₂e (millets among the most sustainable grains: 0.5–0.7 kg CO₂e/kg)'
+  },
+  {id:24,name:'Oats Paratha',nameGu:'ઓટ્સ પરાઠા',emoji:'🥣',
+   cat:'🌾 Flour & Grain',catColor:'#6A1B9A',
+   desc:'Rolled oats integrated into wheat dough — adds subtle nuttiness and significantly boosts fibre.',
+   difficulty:'Easy',prepTime:'12 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'55g',a2:'110g',a4:'220g'},
+     {name:'Rolled oats (ground or whole)',a1:'25g',a2:'50g',a4:'100g'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Coriander leaves (chopped)',a1:'1 tbsp',a2:'2 tbsp',a4:'4 tbsp'},
+     {name:'Green chilli (minced)',a1:'½',a2:'1',a4:'2'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Pulse rolled oats 2–3 times in blender — coarse ground, not fine powder.','Mix ground oats with flour, cumin, coriander leaves, chilli, and salt.','Knead with warm water into smooth dough. Rest 15 min covered.','Roll into 6-inch discs.','Cook on medium tawa with ghee. Oats make a slightly nuttier, denser paratha.','Excellent with any chutney. Diabetic-friendly option.'],
+   nutrition:{cal:238,protein:8,carbs:41,fat:5,fiber:5,iron:'2.0mg'},
+   tip:'Leave oats slightly coarse for better texture. Pairs beautifully with sharp pickle.',
+   ytQuery:'oats+paratha+recipe+healthy+wheat',ytChannel:"Jeenal's Kitchen",
+   co2g:110,gasMin:5,
+   giveBack:'🌾 Oats are a cool-season cover crop that builds soil health and prevents erosion. Buying oats supports regenerative agriculture practices.',
+   co2Note:'~110g CO₂e (oats: 1.6 kg CO₂e/kg — higher than millets but still very low overall)'
+  },
+  {id:25,name:'Rajgira Paratha',nameGu:'રાજગીરા પરાઠા',emoji:'🌟',
+   cat:'🌾 Flour & Grain',catColor:'#6A1B9A',
+   desc:'Fasting-friendly amaranth flour — earthy, dense, gluten-free, deeply nourishing during Paryushan.',
+   difficulty:'Medium',prepTime:'15 min',cookTime:'25 min',
+   ingredients:[
+     {name:'Rajgira (amaranth) flour',a1:'80g',a2:'160g',a4:'320g'},
+     {name:'Rock salt (sendha namak)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee (generous)',a1:'3 tsp',a2:'6 tsp',a4:'12 tsp'},
+     {name:'Cumin seeds',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Warm water',a1:'as needed',a2:'as needed',a4:'as needed'},
+     {name:'Coriander leaves',a1:'1 tbsp',a2:'2 tbsp',a4:'4 tbsp'},
+   ],
+   method:['Sieve rajgira flour and rock salt together.','Add warm water gradually — amaranth absorbs quickly. Knead gently into soft dough.','Do NOT over-knead — gluten-free dough tears easily. Rest 10 min.','Divide into small balls. Roll with gentle pressure between damp palms first.','Cook on medium-LOW heat. Use generous ghee — rajgira burns faster than wheat.','Serve with curd, amla chutney, or fasting-permitted sabzi.'],
+   nutrition:{cal:248,protein:8,carbs:38,fat:8,fiber:4,iron:'2.6mg'},
+   tip:'Amaranth dough is fragile. Keep portions small. Wet hands while shaping to prevent sticking.',
+   ytQuery:'rajgira+paratha+fasting+amaranth+jain',ytChannel:"Hebbars Kitchen",
+   co2g:119,gasMin:8,
+   giveBack:'🌱 Amaranth is a C4 plant — it uses CO₂ more efficiently than C3 plants (like wheat), requiring 50% less water and thriving in poor soils without chemical inputs.',
+   co2Note:'~119g CO₂e (amaranth: one of the most water-efficient grain crops on earth)'
+  },
+  {id:26,name:'Makki di Roti Style Paratha',nameGu:'મક્કી રોટી પ્રકારના પરાઠા',emoji:'🌽',
+   cat:'🌾 Flour & Grain',catColor:'#6A1B9A',
+   desc:'Cornmeal flatbread — rustic, dense, deeply golden — Punjab winter staple reimagined as paratha.',
+   difficulty:'Medium',prepTime:'15 min',cookTime:'30 min',
+   ingredients:[
+     {name:'Makki (yellow cornmeal) flour',a1:'80g',a2:'160g',a4:'320g'},
+     {name:'Warm water',a1:'as needed',a2:'as needed',a4:'as needed'},
+     {name:'Salt',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Ghee (very generous)',a1:'3 tsp',a2:'6 tsp',a4:'12 tsp'},
+     {name:'Ginger (grated, optional)',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'White butter (makhan)',a1:'1 tsp',a2:'2 tsp',a4:'4 tsp'},
+   ],
+   method:['Mix cornmeal, salt and ginger. Add warm water in very small amounts.','Knead briefly — the dough will NOT be smooth. That\'s correct.','Shape by pressing with palms between two sheets of plastic.','Cook on medium-low tawa with generous ghee. Cover with lid for 2 min first.','Flip carefully with flat spatula. Cook low and slow until deep golden.','Top with white butter and serve. This is not optional — it\'s the soul of this dish.'],
+   nutrition:{cal:258,protein:6,carbs:43,fat:8,fiber:4,iron:'1.4mg'},
+   tip:'Use freshly stone-ground makki flour. Serve with real white butter — makhan, always.',
+   ytQuery:'makki+di+roti+recipe+jain+punjabi',ytChannel:"Ranveer Brar",
+   co2g:122,gasMin:10,
+   giveBack:'🌽 Maize is one of the most efficient CO₂-fixing crops — a single maize plant absorbs ~200g CO₂ during its growing season. Buy whole-grain makki atta from traditional mills.',
+   co2Note:'~122g CO₂e (longer cook time adds gas footprint; corn grain itself is very efficient)'
+  },
+  {id:27,name:'Coconut & Jaggery Paratha',nameGu:'નાળિયેર અને ગોળ પરાઠા',emoji:'🥥',
+   cat:'🍬 Sweet & Fusion',catColor:'#AD1457',
+   desc:'Fresh coconut and golden jaggery stuffed in soft wheat — a divine dessert paratha with cardamom soul.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Fresh/desiccated coconut (grated)',a1:'40g',a2:'80g',a4:'160g'},
+     {name:'Jaggery (grated)',a1:'20g',a2:'40g',a4:'80g'},
+     {name:'Cardamom powder',a1:'⅛ tsp',a2:'¼ tsp',a4:'½ tsp'},
+     {name:'Ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+     {name:'Pinch of salt',a1:'pinch',a2:'¼ tsp',a4:'½ tsp'},
+   ],
+   method:['Mix coconut, jaggery, and cardamom. Heat in pan 2 min until jaggery melts and binds. Cool.','Make slightly sweet wheat dough with a pinch of salt. Rest 10 min.','Fill with coconut-jaggery mixture; seal well.','Roll gently to 5–6 inch rounds.','Cook on medium heat with generous ghee. Watch edges — jaggery burns fast.','Serve as dessert or snack with warm milk or masala chai.'],
+   nutrition:{cal:315,protein:6,carbs:50,fat:10,fiber:4,iron:'1.8mg'},
+   tip:'Cool filling completely before stuffing — warm jaggery is runny. Drizzle warm honey.',
+   ytQuery:'coconut+jaggery+paratha+sweet+recipe',ytChannel:"Jeenal's Kitchen",
+   co2g:138,gasMin:6,
+   giveBack:'🌴 Jaggery is minimally processed vs refined sugar — requires 60% less energy to produce. Coconut palms sequester carbon for 60+ years and use no synthetic fertilizer.',
+   co2Note:'~138g CO₂e (jaggery is 60% lower carbon than refined white sugar per kg)'
+  },
+  {id:28,name:'Mawa Paratha',nameGu:'માવા પરાઠા',emoji:'🫶',
+   cat:'🍬 Sweet & Fusion',catColor:'#AD1457',
+   desc:'Milk solids (khoya) stuffed in ghee-rich dough — festive, royal, and utterly indulgent.',
+   difficulty:'Medium',prepTime:'20 min',cookTime:'22 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Khoya / mawa (crumbled)',a1:'40g',a2:'80g',a4:'160g'},
+     {name:'Sugar or mishri',a1:'1 tsp',a2:'2 tsp',a4:'4 tsp'},
+     {name:'Cardamom powder',a1:'⅛ tsp',a2:'¼ tsp',a4:'½ tsp'},
+     {name:'Rose water',a1:'4 drops',a2:'8 drops',a4:'16 drops'},
+     {name:'Ghee',a1:'3 tsp',a2:'6 tsp',a4:'12 tsp'},
+   ],
+   method:['Crumble khoya finely. Mix with sugar, cardamom, and rose water. No cooking needed.','Make slightly rich dough with a little ghee kneaded in. Rest 15 min.','Fill with khoya mixture. Seal perfectly — any gap causes khoya to leak and burn.','Roll gently to 5-inch rounds.','Cook on medium-low heat — sugar in khoya burns easily. Use generous ghee.','Serve with rabdi, fresh cream, or on its own as festive sweet paratha.'],
+   nutrition:{cal:345,protein:9,carbs:45,fat:15,fiber:3,iron:'1.2mg'},
+   tip:'Use freshly made khoya. Perfect for Diwali and Paryushan celebrations.',
+   ytQuery:'mawa+khoya+paratha+festive+sweet',ytChannel:"Sheetal's Kitchen",
+   co2g:255,gasMin:7,
+   giveBack:'🥛 Buy khoya from local mithai shops using A2 cow milk — local sourcing eliminates cold-chain logistics which typically account for 15–20% of dairy\'s transport emissions.',
+   co2Note:'~255g CO₂e (highest due to concentrated dairy; enjoy mindfully on special occasions)'
+  },
+  {id:29,name:'Dry Fruit Paratha',nameGu:'સૂકો મેવો પરાઠા',emoji:'🫘',
+   cat:'🍬 Sweet & Fusion',catColor:'#AD1457',
+   desc:'Chopped almonds, cashews, and pistachios with jaggery — luxurious, energy-dense, deeply celebratory.',
+   difficulty:'Easy',prepTime:'15 min',cookTime:'20 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Mixed dry fruits (almond, cashew, pistachio)',a1:'30g',a2:'60g',a4:'120g'},
+     {name:'Jaggery (grated)',a1:'15g',a2:'30g',a4:'60g'},
+     {name:'Cardamom powder',a1:'⅛ tsp',a2:'¼ tsp',a4:'½ tsp'},
+     {name:'Saffron (optional)',a1:'2 strands',a2:'4 strands',a4:'8 strands'},
+     {name:'Ghee',a1:'3 tsp',a2:'6 tsp',a4:'12 tsp'},
+   ],
+   method:['Chop all dry fruits very finely (coarse crumble).','Mix dry fruits, jaggery, cardamom, and saffron soaked in 1 tsp warm water.','Make soft dough; rest 10 min.','Fill, seal; roll to 6-inch rounds.','Cook on medium heat with generous ghee for golden, rich exterior.','Serve with saffron milk, warm curd, or fresh cream.'],
+   nutrition:{cal:340,protein:9,carbs:46,fat:14,fiber:4,iron:'2.0mg'},
+   tip:'Don\'t toast nuts — raw gives better texture. Add a pinch of nutmeg for warmth.',
+   ytQuery:'dry+fruit+paratha+jain+festive+recipe',ytChannel:"Jeenal's Kitchen",
+   co2g:182,gasMin:6,
+   giveBack:'🌳 Plant an almond, walnut, or pistachio sapling. Nut trees sequester carbon for decades — an almond tree absorbs ~20 kg CO₂/year for 25+ years.',
+   co2Note:'~182g CO₂e (tree nuts have moderate footprint but are nutrient-dense; high value per gram CO₂)'
+  },
+  {id:30,name:'Avocado & Lemon Paratha',nameGu:'એવોકાડો અને લીંબુ પરાઠા',emoji:'🥑',
+   cat:'🍬 Sweet & Fusion',catColor:'#AD1457',
+   desc:'Creamy ripe avocado with lemon zest and chilli flakes — a global-fusion paratha that\'s buttery without butter.',
+   difficulty:'Easy',prepTime:'12 min',cookTime:'18 min',
+   ingredients:[
+     {name:'Whole wheat flour',a1:'75g',a2:'150g',a4:'300g'},
+     {name:'Ripe avocado (mashed)',a1:'50g',a2:'100g',a4:'200g'},
+     {name:'Lemon juice',a1:'1 tsp',a2:'2 tsp',a4:'4 tsp'},
+     {name:'Lemon zest',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Chilli flakes',a1:'¼ tsp',a2:'½ tsp',a4:'1 tsp'},
+     {name:'Olive oil or ghee',a1:'2 tsp',a2:'4 tsp',a4:'8 tsp'},
+   ],
+   method:['Mash very ripe avocado smooth. Add lemon juice immediately to prevent browning.','Mix with lemon zest, chilli flakes, salt, and black pepper.','Make soft wheat dough. Avocado can also be kneaded into the dough itself.','Roll gently to 6-inch rounds.','Cook on medium heat with olive oil or ghee.','Serve with lime wedges, salsa, or yogurt. Fusion at its finest.'],
+   nutrition:{cal:298,protein:7,carbs:39,fat:14,fiber:6,iron:'1.5mg'},
+   tip:'Use very ripe avocado for creaminess. Correct lemon ratio prevents oxidation.',
+   ytQuery:'avocado+paratha+fusion+recipe+indian',ytChannel:"Hebbars Kitchen",
+   co2g:148,gasMin:5,
+   giveBack:'💧 Avocados are water-intensive (~320L/avocado). Offset by choosing Hass avocados from certified sustainable farms, and composting the avocado skin and seed.',
+   co2Note:'~148g CO₂e (avocado water footprint is high; partially offset by healthy fats efficiency)'
+  },
+];
+
+// ═══════════════════════════════════
+// PAGE STRUCTURE
+// ═══════════════════════════════════
+const CATS=[
+  {key:'leafy',name:'Leafy & Herb-Based',nameGu:'લીલા અને ઔષધી',icon:'🌿',color:'#2E7D32',bg:'#E8F5E9',
+   desc:'Iron-rich, aromatic flatbreads made by weaving healing greens directly into the dough — pure sattvic nourishment.',range:[1,5],ids:[1,2,3,4,5]},
+  {key:'protein',name:'Protein-Rich Stuffed',nameGu:'પ્રોટીન ભર્યા',icon:'🧀',color:'#E65100',bg:'#FFF3E0',
+   desc:'Power-packed fillings — paneer, tofu, soya, besan — creating parathas that fuel the body and delight the palate.',range:[6,10],ids:[6,7,8,9,10]},
+  {key:'veg',name:'Vegetable-Stuffed',nameGu:'શાકભાજી ભર્યા',icon:'🥦',color:'#1565C0',bg:'#E3F2FD',
+   desc:'Ten seasonal vegetable stuffings — from classic Gobi to fusion Zucchini-Mint — celebrating India\'s incredible produce.',range:[11,20],ids:[11,12,13,14,15,16,17,18,19,20]},
+  {key:'grain',name:'Flour & Grain Varieties',nameGu:'લોટ અને ધાન',icon:'🌾',color:'#6A1B9A',bg:'#F3E5F5',
+   desc:'Ancient grain wisdom in flatbread form — layered Lachha to amaranth Rajgira — celebrating India\'s grain heritage.',range:[21,26],ids:[21,22,23,24,25,26]},
+  {key:'sweet',name:'Sweet & Fusion',nameGu:'મીઠા અને ફ્યૂઝન',icon:'🍬',color:'#AD1457',bg:'#FCE4EC',
+   desc:'Dessert parathas and global fusions — coconut-jaggery, mawa, dry fruit, avocado — where tradition meets innovation.',range:[27,30],ids:[27,28,29,30]},
+];
+
+const PAGES=[];
+PAGES.push({type:'cover',title:'Cover'});
+PAGES.push({type:'intro',title:'Jain Cooking Philosophy'});
+PAGES.push({type:'toc',title:'Table of Contents'});
+CATS.forEach(cat=>{
+  PAGES.push({type:'divider',cat,title:cat.name});
+  cat.ids.forEach(id=>{
+    const r=RECIPES.find(r=>r.id===id);
+    PAGES.push({type:'recipe',recipe:r,title:r.name});
+  });
+});
+PAGES.push({type:'eco',title:'🌍 Sattvic Food & Earth'});
+PAGES.push({type:'closing',title:'With Love from Amish'});
+const TOTAL=PAGES.length;
+
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let currentPage=0,isFlipping=false,soundEnabled=true,servingMode={},audioCtx=null;
+
+// ═══════════════════════════════════
+// AUDIO ENGINE
+// ═══════════════════════════════════
+function initAudio(){
+  if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+}
+function playFlipSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudio();if(!audioCtx)return;
+    const sr=audioCtx.sampleRate,dur=0.18,len=Math.floor(sr*dur);
+    const buf=audioCtx.createBuffer(2,len,sr);
+    for(let ch=0;ch<2;ch++){
+      const d=buf.getChannelData(ch);
+      for(let i=0;i<len;i++){
+        const t=i/sr,env=Math.exp(-t*28)*(1-Math.exp(-t*500));
+        const flap=Math.sin(2*Math.PI*1200*t)*0.04*Math.exp(-t*60);
+        const noise=(Math.random()*2-1)*0.35;
+        d[i]=(noise*env+flap)*0.7+(ch===1?(Math.random()*2-1)*env*0.08:0);
+      }
+    }
+    const src=audioCtx.createBufferSource();src.buffer=buf;
+    const hpf=audioCtx.createBiquadFilter();hpf.type='highpass';hpf.frequency.value=600;
+    const bpf=audioCtx.createBiquadFilter();bpf.type='bandpass';bpf.frequency.value=3500;bpf.Q.value=1.5;
+    const gain=audioCtx.createGain();gain.gain.value=0.5;
+    src.connect(hpf);hpf.connect(bpf);bpf.connect(gain);gain.connect(audioCtx.destination);
+    src.start();gain.gain.setTargetAtTime(0,audioCtx.currentTime+0.1,0.03);
+    setTimeout(()=>{
+      try{
+        const b2=audioCtx.createBuffer(1,Math.floor(sr*.08),sr);
+        const d2=b2.getChannelData(0);
+        for(let i=0;i<d2.length;i++){const t=i/sr;d2[i]=(Math.random()*2-1)*Math.exp(-t*60)*.15;}
+        const s2=audioCtx.createBufferSource();s2.buffer=b2;
+        const g2=audioCtx.createGain();g2.gain.value=.25;
+        s2.connect(g2);g2.connect(audioCtx.destination);s2.start();
+      }catch(e){}
+    },90);
+  }catch(e){}
+}
+function toggleSound(){soundEnabled=!soundEnabled;document.getElementById('soundToggle').textContent=soundEnabled?'🔊':'🔇';}
+
+// ═══════════════════════════════════
+// HAPTIC
+// ═══════════════════════════════════
+function triggerHaptic(){try{if(navigator.vibrate)navigator.vibrate([30,8,15]);}catch(e){}}
+
+// ═══════════════════════════════════
+// FLIP ENGINE
+// ═══════════════════════════════════
+function flipPage(direction){
+  if(isFlipping)return;
+  const np=currentPage+direction;
+  if(np<0||np>=TOTAL)return;
+  initAudio();isFlipping=true;playFlipSound();triggerHaptic();
+  const el=document.getElementById('pageEl');
+  const cls=direction>0?'flip-out':'flip-back-out';
+  el.classList.add(cls);
+  setTimeout(()=>{
+    el.classList.remove(cls);currentPage=np;renderPage(currentPage);updateNav();
+    const cls2=direction>0?'flip-in':'flip-back-in';
+    el.classList.add(cls2);
+    setTimeout(()=>{el.classList.remove(cls2);isFlipping=false;},380);
+  },340);
+}
+function goToPage(idx){
+  if(idx===currentPage||isFlipping)return;
+  const dir=idx>currentPage?1:-1;
+  isFlipping=true;playFlipSound();triggerHaptic();
+  const el=document.getElementById('pageEl');
+  el.classList.add(dir>0?'flip-out':'flip-back-out');
+  setTimeout(()=>{
+    el.classList.remove('flip-out');el.classList.remove('flip-back-out');
+    currentPage=idx;renderPage(currentPage);updateNav();
+    el.classList.add(dir>0?'flip-in':'flip-back-in');
+    setTimeout(()=>{el.classList.remove('flip-in');el.classList.remove('flip-back-in');isFlipping=false;},380);
+  },340);
+}
+function updateNav(){
+  document.getElementById('pageNum').textContent=`${currentPage+1} / ${TOTAL}`;
+  document.getElementById('progressBar').style.width=`${((currentPage+1)/TOTAL)*100}%`;
+  document.getElementById('pageTitleSmall').textContent=PAGES[currentPage].title;
+  document.getElementById('prevBtn').disabled=currentPage===0;
+  document.getElementById('nextBtn').disabled=currentPage===TOTAL-1;
+}
+
+// ═══════════════════════════════════
+// SERVING TOGGLE
+// ═══════════════════════════════════
+function setServing(rid,pax){servingMode[rid]=pax;renderIngredients(rid);}
+function getServing(rid){return servingMode[rid]||1;}
+function renderIngredients(rid){
+  const recipe=RECIPES.find(r=>r.id===rid);
+  const pax=getServing(rid);const key='a'+pax;
+  const list=document.getElementById('ing-list-'+rid);
+  if(!list)return;
+  list.innerHTML=recipe.ingredients.map(ing=>`<li class="ing-item"><span class="ing-name">${ing.name}</span><span class="ing-amount">${ing[key]}</span></li>`).join('');
+  [1,2,4].forEach(p=>{const btn=document.getElementById('srv-'+rid+'-'+p);if(btn)btn.className='srv-btn'+(p===pax?' active':'');});
+}
+
+// ═══════════════════════════════════
+// MANDALA SVG
+// ═══════════════════════════════════
+function mandalaSVG(color='#D8B762',size=200){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}">
+    <g transform="translate(100,100)" fill="none" stroke="${color}" stroke-width="0.8">
+      ${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return`<line x1="0" y1="0" x2="${Math.cos(a)*88}" y2="${Math.sin(a)*88}" opacity=".5"/><circle cx="${Math.cos(a)*58}" cy="${Math.sin(a)*58}" r="6" fill="${color}" opacity=".55"/><circle cx="${Math.cos(a)*38}" cy="${Math.sin(a)*38}" r="3" fill="${color}" opacity=".6"/><path d="M ${Math.cos(a)*28} ${Math.sin(a)*28} Q ${Math.cos(a+.5)*48} ${Math.sin(a+.5)*48} ${Math.cos(a+.3)*68} ${Math.sin(a+.3)*68}" opacity=".45"/>`;}).join('')}
+      <circle r="84" opacity=".3" stroke-width="1.5"/><circle r="64" opacity=".4"/><circle r="44" opacity=".4"/><circle r="20" opacity=".5"/><circle r="8" fill="${color}" opacity=".6"/>
+    </g></svg>`;
+}
+
+// ═══════════════════════════════════
+// NUTRITION BAR
+// ═══════════════════════════════════
+const NC={protein:'#1A4BB5',carbs:'#E65100',fat:'#AD1457',fiber:'#2E7D32'};
+function nutBar(label,val,max,color){return`<div class="nut-row"><span class="nut-label">${label}</span><div class="nut-bar-wrap"><div class="nut-bar" style="width:${Math.min(100,(val/max)*100)}%;background:${color}"></div></div><span class="nut-val">${val}g</span></div>`;}
+
+// ═══════════════════════════════════
+// PAGE RENDERERS
+// ═══════════════════════════════════
+function renderCover(){
+  const guActive=LANG==='gu';
+  return`<div class="cover-page">
+    <!-- Corner mandalas only — text zone is clear -->
+    <div class="cover-mandala-tl">${mandalaSVG('#D8B762',220)}</div>
+    <div class="cover-mandala-br" style="transform:rotate(180deg)">${mandalaSVG('#D8B762',220)}</div>
+    <div class="cover-top">
+      <span class="bas-mono-text">BAS</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="cover-main">
+      <span class="cover-emoji">🫓</span>
+      <div class="cover-title" style="display:${guActive?'none':'block'}">JAIN PARATHA<br>ROYAL BOOKLET</div>
+      <div class="cover-gu-title" style="display:${guActive?'block':'none'}">જૈન પરાઠા રોયલ બૂક</div>
+      <div class="cover-subtitle">${guActive?'સંપૂર્ણ સાત્વિક સંગ્રહ':'A COMPLETE SATTVIC COLLECTION'}</div>
+      <div class="cover-tagline">${guActive?'ડુંગળી નહીં · લસણ નહીં · કંદ નહીં · શુદ્ધ અહિંસા':'No Onion · No Garlic · No Root Vegetables · Pure Ahimsa'}</div>
+    </div>
+    <div class="cover-stats">
+      <div class="stat-pill"><span class="stat-num">30</span><span class="stat-label">${guActive?'રેસીપી':'Recipes'}</span></div>
+      <div class="stat-pill"><span class="stat-num">5</span><span class="stat-label">${guActive?'પ્રકાર':'Categories'}</span></div>
+      <div class="stat-pill"><span class="stat-num">🌍</span><span class="stat-label">${guActive?'પર્યાવરણ':'Eco Data'}</span></div>
+    </div>
+    <div class="cover-bottom">
+      <div style="width:80px;height:1px;background:linear-gradient(to right,transparent,rgba(216,183,98,.4),transparent);margin-bottom:6px;"></div>
+      <div class="cover-bas-full">BHRAMAASTRA ADVISORY SERVICES FZE</div>
+      <div class="cover-bas-full" style="opacity:.45;font-size:9px;margin-top:3px;">${guActive?'ભ્રમાસ્ત્ર એડ્વાઈઝરી સર્વિસ FZE':'An Unique Solution To All Your Problems'}</div>
+    </div>
+  </div>`;
+}
+
+function renderIntro(){
+  const gu=LANG==='gu';
+  return`<div class="intro-page">
+    <div class="page-header">
+      <div class="page-header-title">${gu?'🕊 જૈન રસોઈ ફિલોસોફી':'🕊 JAIN COOKING PHILOSOPHY'}</div>
+      <div class="page-bas-badge">BAS CULINARY SERIES</div>
+    </div>
+    <div class="intro-section">
+      <h3>${gu?'અહિંસા — રસોઈઘરનો મૂળ સિદ્ધાંત':'The Principle of Ahimsa in the Kitchen'}</h3>
+      <p>${gu?'જૈન રસોઈ એક સર્વોચ્ચ સિદ્ધાંત પર આધારિત છે: અહિંસા. દરેક સામગ્રી, દરેક રીત, દરેક સંયોજન — તે બધા જ જીવ-માત્ર પ્રત્યે ઓછામાં ઓછો ઘાત પહોંચાડવાની ઊંડી પ્રતિબદ્ધતા દર્શાવે છે.':'Jain cooking is built on one supreme principle: <em>Ahimsa</em> (non-violence). Every ingredient choice, every cooking method, every combination reflects a deep commitment to minimising harm to all living beings — from the largest to the smallest.'}</p>
+    </div>
+    <div class="intro-section">
+      <h3>${gu?'જૈન વર્જ્ય ચાર':'The Sacred Jain Prohibitions'}</h3>
+      <div class="jain-rules">
+        <div class="jain-rule"><span class="jain-rule-icon">🧅</span><div class="jain-rule-text"><strong>${gu?'ડુંગળી-લસણ નહીં':'No Onion & Garlic'}</strong> — ${gu?'તામસિક, મૂળ અને ભૂ-ભ્રૂણ ને નુકસાન':'Tamasic, harm roots and embedded organisms'}</div></div>
+        <div class="jain-rule"><span class="jain-rule-icon">🥔</span><div class="jain-rule-text"><strong>${gu?'કંદ-મૂળ નહીં':'No Root Vegetables'}</strong> — ${gu?'ઉખાડવાથી આખો છોડ નષ્ટ':'Uprooting kills the whole plant'}</div></div>
+        <div class="jain-rule"><span class="jain-rule-icon">🌙</span><div class="jain-rule-text"><strong>${gu?'રાત્રિ ભોજન નહીં':'No Night Eating'}</strong> — ${gu?'સૂર્યાસ્ત પછી ભોજન ન કરવું':'Traditional Jains avoid food after sunset'}</div></div>
+        <div class="jain-rule"><span class="jain-rule-icon">🐾</span><div class="jain-rule-text"><strong>${gu?'ઓછામાં ઓછો ઘાત':'Minimal Harm'}</strong> — ${gu?'સૂક્ષ્મ જીવ-ઘાત ઘટાડવો':'Ingredients chosen to reduce micro-organism harm'}</div></div>
+      </div>
+    </div>
+    <div class="intro-section">
+      <h3>${gu?'ઘી — સાત્વિક ચરબી':'The Ghee Principle'}</h3>
+      <p>${gu?'શુદ્ધ ગૌ-ઘી સાત્વિક ગણાય છે. આ સંગ્રહ ઘીને મુખ્ય ચરબી તરીકે ઉપયોગ કરે છે. જૈતૂન અથવા નાળિયેર તેલ વિકલ્પ રૂપ વાપરી શકાય.':'Pure cow\'s ghee is considered sattvic — purifying and consciousness-elevating. This collection uses ghee as the primary cooking fat.'}</p>
+    </div>
+    ${mandalaSVG('#022D69',120).replace('<svg','<svg class="watermark-bg"')}
+  </div>`;
+}
+
+function renderTOC(){
+  const gu=LANG==='gu';
+  return`<div class="toc-page">
+    <div class="page-header">
+      <div class="page-header-title">${gu?'📖 સૂચીપત્ર':'📖 TABLE OF CONTENTS'}</div>
+      <div class="page-bas-badge">30 ${gu?'રેસીપી':'RECIPES'} · 5 ${gu?'પ્રકાર':'CATEGORIES'}</div>
+    </div>
+    <div class="toc-categories">
+      ${CATS.map(cat=>`<div class="toc-cat" style="border-left-color:${cat.color}">
+        <div class="toc-cat-header" style="color:${cat.color}">${cat.icon} ${gu?cat.nameGu:cat.name} <span style="font-weight:400;color:var(--text2)">(${gu?'રેસીપી':'Recipes'} ${cat.range[0]}–${cat.range[1]})</span></div>
+        <div class="toc-cat-list">
+          ${cat.ids.map(id=>{const r=RECIPES.find(r=>r.id===id);const pi=PAGES.findIndex(p=>p.type==='recipe'&&p.recipe&&p.recipe.id===id);return`<span class="toc-item" onclick="goToPage(${pi})">${id}. ${gu?r.nameGu:r.name}</span>`;}).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+    ${mandalaSVG('#022D69',120).replace('<svg','<svg class="watermark-bg"')}
+  </div>`;
+}
+
+function renderDivider(cat){
+  const gu=LANG==='gu';
+  return`<div class="divider-page" style="background:linear-gradient(135deg,${cat.bg} 0%,#fff 60%,${cat.bg} 100%)">
+    <svg class="div-bg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(200,200)" fill="none" stroke="${cat.color}" stroke-width="0.6" opacity=".5">
+        ${Array.from({length:16},(_,i)=>{const a=i*22.5*Math.PI/180;return`<line x1="0" y1="0" x2="${Math.cos(a)*180}" y2="${Math.sin(a)*180}"/><circle cx="${Math.cos(a)*100}" cy="${Math.sin(a)*100}" r="5" fill="${cat.color}" opacity=".4"/>`;}).join('')}
+        <circle r="180" opacity=".2"/><circle r="120" opacity=".3"/><circle r="60" opacity=".4"/>
+      </g>
+    </svg>
+    <div class="div-cat-emoji">${cat.icon}</div>
+    <div class="div-line"></div>
+    <div class="div-cat-name" style="color:${cat.color};display:${gu?'none':'block'}">${cat.name.toUpperCase()}</div>
+    <div class="div-cat-name-gu" style="color:${cat.color};display:${gu?'block':'none'}">${cat.nameGu}</div>
+    <div class="div-line"></div>
+    <div class="div-cat-sub">${cat.desc}</div>
+    <div class="div-recipe-count">
+      ${cat.ids.map(id=>{const r=RECIPES.find(r=>r.id===id);return`<span class="div-badge">${r.emoji} ${gu?r.nameGu:r.name}</span>`;}).join('')}
+    </div>
+  </div>`;
+}
+
+function renderRecipe(recipe){
+  const pax=getServing(recipe.id);const key='a'+pax;const n=recipe.nutrition;
+  const gu=LANG==='gu';
+  const co2pct=Math.round((recipe.co2g/900)*100);
+  return`<div class="recipe-page">
+    <div class="jain-badge">✦ ${gu?'જૈન સાત્વિક':'JAIN SATTVIC'}</div>
+    <div class="recipe-header">
+      <div class="recipe-id">${String(recipe.id).padStart(2,'0')}</div>
+      <div class="recipe-title-block">
+        <div class="recipe-cat-tag">${recipe.cat}</div>
+        <div class="recipe-name" style="display:${gu?'none':'block'}">${recipe.name}</div>
+        <div class="recipe-name-gu" style="display:${gu?'block':'none'}">${recipe.nameGu}</div>
+        <div class="recipe-desc">${recipe.desc}</div>
+      </div>
+      <div class="recipe-emoji">${recipe.emoji}</div>
+    </div>
+    <div class="recipe-body">
+      <div class="ingredients-block">
+        <div class="block-title">${gu?'🧺 સામગ્રી':'🧺 Ingredients'}</div>
+        <div class="servings-toggle">
+          ${[1,2,4].map(p=>`<button id="srv-${recipe.id}-${p}" class="srv-btn${p===pax?' active':''}" onclick="setServing(${recipe.id},${p})">${p} ${gu?'વ્ય':'pax'}</button>`).join('')}
+        </div>
+        <ul class="ing-list" id="ing-list-${recipe.id}">
+          ${recipe.ingredients.map(ing=>`<li class="ing-item"><span class="ing-name">${ing.name}</span><span class="ing-amount">${ing[key]}</span></li>`).join('')}
+        </ul>
+        <div class="cooking-meta">
+          <div class="meta-chip">⏱ ${gu?'તૈ:':'Prep:'} ${recipe.prepTime}</div>
+          <div class="meta-chip">🔥 ${gu?'રા:':'Cook:'} ${recipe.cookTime}</div>
+          <div class="meta-chip">📊 ${recipe.difficulty}</div>
+        </div>
+      </div>
+      <div class="nutrition-block">
+        <div class="block-title">⚖️ ${gu?'પોષણ (1 સ.)':'Nutrition (1 srv)'}</div>
+        <div class="nutrition-main">
+          <div class="cal-big">${n.cal} <span class="cal-unit">kcal</span></div>
+          <div class="cal-label">${gu?'પ્રતિ સર્વિંગ':'PER SERVING'}</div>
+        </div>
+        <div class="nut-bars">
+          ${nutBar(gu?'પ્રો':'Protein',n.protein,20,NC.protein)}
+          ${nutBar(gu?'કા':'Carbs',n.carbs,60,NC.carbs)}
+          ${nutBar(gu?'ફૅ':'Fat',n.fat,20,NC.fat)}
+          ${nutBar(gu?'ફા':'Fibre',n.fiber,10,NC.fiber)}
+        </div>
+        ${n.iron?`<div style="font-size:9px;color:var(--text2);margin-top:5px;padding-top:5px;border-top:1px dashed rgba(216,183,98,.3)">🩸 ${gu?'આ':'Iron'}: ${n.iron} | 🌾 ${gu?'આख. ધ.':'Whole Grain'} ✓</div>`:''}
+      </div>
+    </div>
+    <div class="method-block">
+      <div class="block-title">👩‍🍳 ${gu?'રીત':'Method'}</div>
+      <div class="method-steps">
+        ${recipe.method.map((s,i)=>`<div class="method-step"><div class="step-num">${i+1}</div><span>${s}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="recipe-footer">
+      <div class="tip-block">
+        <div class="tip-label">💡 ${gu?'રસોઇયાની સલાહ':'CHEF\'S TIP'}</div>
+        <div class="tip-text">${recipe.tip}</div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=${recipe.ytQuery}" target="_blank" rel="noopener">
+        <span class="yt-icon">▶</span>
+        <span class="yt-text">${gu?'YouTube<br>જુઓ':'Watch on<br>YouTube'}</span>
+      </a>
+    </div>
+    <!-- ECO STRIP -->
+    <div class="eco-strip">
+      <div class="eco-cell">
+        <div class="eco-val">${recipe.co2g}g</div>
+        <div class="eco-sub">CO₂e/serving</div>
+      </div>
+      <div class="eco-separator"></div>
+      <div class="eco-cell">
+        <div class="eco-val">~${recipe.gasMin}m</div>
+        <div class="eco-sub">Gas used</div>
+      </div>
+      <div class="eco-separator"></div>
+      <div class="eco-give">
+        <span class="eco-give-icon">🌱</span>
+        <span class="eco-give-text"><strong>${gu?'પ્રકૃતિ ભેટ':'Give Back'}</strong>${recipe.giveBack.replace(/^🌱|^🪴|^♻️|^💧|^🌴|^🌳|^🌾|^🥦|^🌽|^🫑|^🐄|^🫘|^🥛|^🌿|^🎃|^🥒|^🌱|^🌴 /,'')}</span>
+      </div>
+      <div class="eco-vs">📊 ${recipe.co2Note} &nbsp;·&nbsp; Science: Poore & Nemecek (2018) Science 360:987</div>
+    </div>
+  </div>`;
+}
+
+function renderEcoPage(){
+  const gu=LANG==='gu';
+  const avgCo2=Math.round(RECIPES.reduce((s,r)=>s+r.co2g,0)/RECIPES.length);
+  const minCo2=Math.min(...RECIPES.map(r=>r.co2g));
+  const maxCo2=Math.max(...RECIPES.map(r=>r.co2g));
+  return`<div class="eco-page">
+    <div class="page-header">
+      <div class="page-header-title">🌍 ${gu?'સાત્વિક ભોજન — પ્રકૃતિ પ્રત્યેની ભેટ':'SATTVIC FOOD & MOTHER EARTH'}</div>
+      <div class="page-bas-badge">SCIENCE-BACKED</div>
+    </div>
+    <div class="intro-section" style="margin-bottom:10px">
+      <h3>${gu?'સત્ય: શું જૈન ભોજન પ્રકૃતિ બચાવે?':'The Truth: Does Jain Food Save the Planet?'}</h3>
+      <p style="font-size:10px;line-height:1.65">Research published in <strong>Science (Poore & Nemecek, 2018)</strong> — the most comprehensive food carbon study (40,000 farms, 119 countries) — confirms plant-based diets produce <strong>10–50× less greenhouse gas</strong> than animal-based diets. Every Jain paratha you make is a climate act. The average paratha in this booklet produces just <strong>${avgCo2}g CO₂e</strong> — 89% below an equivalent meat meal.</p>
+    </div>
+    <div class="eco-stat-grid">
+      <div class="eco-stat-card">
+        <div class="eco-stat-big">${avgCo2}g</div>
+        <div class="eco-stat-label">Average CO₂e per Jain paratha<br><em style="opacity:.7">(ingredients + cooking gas)</em></div>
+      </div>
+      <div class="eco-stat-card">
+        <div class="eco-stat-big">89%</div>
+        <div class="eco-stat-label">Lower than equivalent non-veg meal<br><em style="opacity:.7">(Poore & Nemecek, Science 2018)</em></div>
+      </div>
+      <div class="eco-stat-card">
+        <div class="eco-stat-big">${minCo2}g</div>
+        <div class="eco-stat-label">Lowest footprint: Pudina Paratha<br><em style="opacity:.7">Hero: mostly plants + water</em></div>
+      </div>
+      <div class="eco-stat-card">
+        <div class="eco-stat-big">21 kg</div>
+        <div class="eco-stat-label">CO₂ absorbed by one mature tree/year<br><em style="opacity:.7">= 140 Jain parathas offset</em></div>
+      </div>
+    </div>
+    <div class="intro-section" style="margin:10px 0 6px">
+      <h3>🌱 ${gu?'5 વ્યવહારુ ઉપાય — પ્રકૃતિ ભેટ':'5 Ways Sattvic Cooking Gives Back to Earth'}</h3>
+    </div>
+    <div class="give-back-grid">
+      <div class="give-item">
+        <div class="give-icon">🌿</div>
+        <div class="give-content">
+          <h4>Grow Your Herbs</h4>
+          <p>Plant methi, pudina, and curry leaves at home. One pot absorbs CO₂ year-round, eliminates food miles, and gives you pesticide-free herbs. A balcony garden of 6 pots sequesters ~3–5 kg CO₂/year.</p>
+        </div>
+      </div>
+      <div class="give-item">
+        <div class="give-icon">♻️</div>
+        <div class="give-content">
+          <h4>Compost Every Vegetable Scrap</h4>
+          <p>Vegetable peels, blanching water, and cooking scraps form nutrient-rich compost. Food waste in landfills generates methane (21× more potent than CO₂). Composting eliminates this entirely.</p>
+        </div>
+      </div>
+      <div class="give-item">
+        <div class="give-icon">🌳</div>
+        <div class="give-content">
+          <h4>Plant One Tree Per Month</h4>
+          <p>A mature peepal tree absorbs 2–5 kg CO₂/day. Planting 12 trees offsets ~365 kg CO₂/year — equivalent to 3,650 Jain parathas. Neem, mango, and amla trees are especially suited to Indian climates.</p>
+        </div>
+      </div>
+      <div class="give-item">
+        <div class="give-icon">🛒</div>
+        <div class="give-content">
+          <h4>Buy Local & Seasonal</h4>
+          <p>Transport accounts for up to 18% of food's total carbon footprint (FAO, 2021). Buying from local vegetable vendors, farmers markets, or growing your own reduces this to near zero.</p>
+        </div>
+      </div>
+      <div class="give-item">
+        <div class="give-icon">🫶</div>
+        <div class="give-content">
+          <h4>The Jain Principle as Climate Action</h4>
+          <p><em>Ahimsa</em> — non-violence to all living beings — is precisely what climate scientists prescribe. Reducing animal product consumption by 50% alone could achieve 64% of the Paris Agreement dietary target (Willett et al., Lancet 2019).</p>
+        </div>
+      </div>
+    </div>
+    <div class="science-note">
+      📚 Sources: Poore & Nemecek (2018) Science 360:987-992 · FAO GLEAM 2.0 Livestock Emissions Database · 
+      Willett et al. (2019) Lancet 393:447-492 · EPA LPG Emission Factor 2.95 kgCO₂e/kg · 
+      ICROFS Organic Farming Carbon Sequestration Study · All figures are estimates for educational guidance.
+    </div>
+  </div>`;
+}
+
+function renderClosing(){
+  const gu=LANG==='gu';
+  return`<div class="closing-page">
+    <!-- Corner mandalas only — text area remains fully clear -->
+    <div class="closing-mandala-tl">${mandalaSVG('#D8B762',200)}</div>
+    <div class="closing-mandala-br" style="transform:rotate(180deg)">${mandalaSVG('#D8B762',200)}</div>
+    <div class="closing-heart">💛</div>
+    <div class="closing-main">
+      <div class="closing-title">${gu?'સ્નેહ અને સંશોધન સાથે':'RESEARCHED & BUILT WITH LOVE'}</div>
+      <div class="closing-subtitle">${gu?'અમીષ તરફથી':'FROM AMISH'}</div>
+      <div class="closing-divider"></div>
+      <div class="closing-dedication">
+        ${gu?
+          `દરેક જૈન ઘર જે સાત્વિક રસોઈ ની પવિત્ર કળા સાચવે છે,<br>
+          દરેક માઁ જે ભક્તિ સાથે પ્રાર્થના કરીને પરાઠા ઘોળે છે,<br>
+          દરેક રસોઇયા જે ખોરાક દ્વારા અહિંસાના ફિલોસોફીને સન્માન આપે છે —<br><br>
+          <strong style="color:var(--gold-light)">આ પુસ્તક વિશ્વના તમામ ખોરાક પ્રેમીઓ ને અર્પણ.</strong><br><br>
+          તમારો દરેક પરાઠો જૈન મૂળ્યો ની હૂંફ,<br>
+          તાજી સામગ્રી ની સુગંધ,<br>
+          અને ફક્ત રસોઈઘર ઊભી કરી શકે તે સ્નેહ લઈ જાય.`
+          :
+          `To every Jain household that preserves the sacred art of sattvic cooking,<br>
+          to every mother who rolls parathas with prayer in her hands,<br>
+          to every chef who honours the philosophy of <em>Ahimsa</em> through food —<br><br>
+          <strong style="color:var(--gold-light)">This booklet is dedicated to all food lovers across the universe.</strong><br><br>
+          May every paratha you make carry the warmth of Jain values,<br>
+          the fragrance of fresh ingredients,<br>
+          and the love that only a kitchen can create.`
+        }
+      </div>
+      <div class="closing-sig">${gu?'— અમીષ':'— Amish'}</div>
+      <div class="closing-sig-sub">${gu?'સ્થાપક, ભ્રમાસ્ત્ર એડ્વાઈઝરી સર્વિસ FZE':'Founder, Bhramaastra Advisory Services FZE'}</div>
+    </div>
+    <div class="closing-divider"></div>
+    <div class="closing-bas">BHRAMAASTRA ADVISORY SERVICES FZE · DUBAI, UAE</div>
+    <div class="closing-year">🌐 bhramaastraadvisory.com · connect@bhramaastraadvisory.com · © 2025</div>
+  </div>`;
+}
+
+// ═══════════════════════════════════
+// MAIN RENDER
+// ═══════════════════════════════════
+function renderPage(idx){
+  const page=PAGES[idx];
+  const el=document.getElementById('pageContent');
+  if(page.type==='cover')el.innerHTML=renderCover();
+  else if(page.type==='intro')el.innerHTML=renderIntro();
+  else if(page.type==='toc')el.innerHTML=renderTOC();
+  else if(page.type==='divider')el.innerHTML=renderDivider(page.cat);
+  else if(page.type==='recipe')el.innerHTML=renderRecipe(page.recipe);
+  else if(page.type==='eco')el.innerHTML=renderEcoPage();
+  else if(page.type==='closing')el.innerHTML=renderClosing();
+}
+
+// ═══════════════════════════════════
+// KEYBOARD & TOUCH
+// ═══════════════════════════════════
+
+// ═══════════════════════════════════
+// PAGE NAVIGATOR DRAWER
+// ═══════════════════════════════════
+function buildDrawer(){
+  const body = document.getElementById('drawerBody');
+  const gu = LANG === 'gu';
+  let html = '';
+
+  // Helper: single special page card
+  function specialCard(idx, emoji, nameEn, nameGu, extra=''){
+    const isCurrent = idx === currentPage;
+    return `<div class="dnav-card${isCurrent?' current':''}" onclick="jumpFromDrawer(${idx})">
+      <div class="dnav-emoji">${emoji}</div>
+      <div class="dnav-info">
+        <div class="dnav-num">PG ${idx+1}</div>
+        <div class="dnav-name" style="display:${gu?'none':'block'}">${nameEn}</div>
+        <div class="dnav-name-gu" style="display:${gu?'block':'none'}">${nameGu}</div>
+        ${extra}
+      </div>
+    </div>`;
+  }
+
+  // Front matter
+  html += `<div class="dnav-cat">
+    <div class="dnav-cat-header">✨ ${gu?'ખાસ પૃષ્ઠ':'Front Matter'} <div class="dnav-cat-line"></div></div>
+    <div class="dnav-grid">
+      ${specialCard(0,'📕','Cover','કવર')}
+      ${specialCard(1,'🕊','Jain Philosophy','જૈન ફિલોસોફી')}
+      ${specialCard(2,'📖','Table of Contents','સૂચીપત્ર')}
+    </div>
+  </div>`;
+
+  // Each category
+  CATS.forEach(cat => {
+    const divIdx = PAGES.findIndex(p => p.type==='divider' && p.cat && p.cat.key===cat.key);
+    let cards = `<div class="dnav-card${divIdx===currentPage?' current':''}" onclick="jumpFromDrawer(${divIdx})" style="border-color:${cat.color}22">
+      <div class="dnav-emoji">${cat.icon}</div>
+      <div class="dnav-info">
+        <div class="dnav-num" style="color:${cat.color}">CATEGORY</div>
+        <div class="dnav-name" style="display:${gu?'none':'block'}">${cat.name}</div>
+        <div class="dnav-name-gu" style="display:${gu?'block':'none'}">${cat.nameGu}</div>
+      </div>
+    </div>`;
+    cat.ids.forEach(id => {
+      const r = RECIPES.find(r=>r.id===id);
+      const rIdx = PAGES.findIndex(p=>p.type==='recipe'&&p.recipe&&p.recipe.id===id);
+      const isCur = rIdx === currentPage;
+      cards += `<div class="dnav-card${isCur?' current':''}" onclick="jumpFromDrawer(${rIdx})" data-search="${r.name.toLowerCase()} ${r.nameGu}">
+        <div class="dnav-emoji">${r.emoji}</div>
+        <div class="dnav-info">
+          <div class="dnav-num" style="color:${cat.color}">NO.${r.id} · ${r.difficulty.toUpperCase()}</div>
+          <div class="dnav-name" style="display:${gu?'none':'block'}">${r.name}</div>
+          <div class="dnav-name-gu" style="display:${gu?'block':'none'}">${r.nameGu}</div>
+        </div>
+      </div>`;
+    });
+    html += `<div class="dnav-cat" data-cat="${cat.key}">
+      <div class="dnav-cat-header" style="color:${cat.color}">${cat.icon} ${gu?cat.nameGu:cat.name} <div class="dnav-cat-line"></div></div>
+      <div class="dnav-grid">${cards}</div>
+    </div>`;
+  });
+
+  // Back matter
+  const ecoIdx = PAGES.findIndex(p=>p.type==='eco');
+  const closeIdx = PAGES.findIndex(p=>p.type==='closing');
+  html += `<div class="dnav-cat">
+    <div class="dnav-cat-header">🌿 ${gu?'અંત':'Back Matter'} <div class="dnav-cat-line"></div></div>
+    <div class="dnav-grid">
+      ${specialCard(ecoIdx,'🌍','Eco & Earth','પ્રકૃતિ ભેટ')}
+      ${specialCard(closeIdx,'💛','Closing','સમાપ્તિ')}
+    </div>
+  </div>`;
+
+  body.innerHTML = html;
+  document.getElementById('dfTotal').textContent = TOTAL;
+}
+
+function openDrawer(){
+  buildDrawer();
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('pageDrawer').classList.add('open');
+  document.getElementById('drawerSearch').value='';
+  // Scroll to current page card after a short delay
+  setTimeout(()=>{
+    const cur = document.querySelector('#drawerBody .dnav-card.current');
+    if(cur) cur.scrollIntoView({block:'center',behavior:'smooth'});
+  }, 380);
+}
+
+function closeDrawer(){
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('pageDrawer').classList.remove('open');
+}
+
+function jumpFromDrawer(idx){
+  closeDrawer();
+  setTimeout(()=>goToPage(idx), 200);
+}
+
+function filterDrawer(query){
+  const q = query.toLowerCase().trim();
+  document.querySelectorAll('#drawerBody .dnav-card').forEach(card=>{
+    if(!q){ card.classList.remove('hidden'); return; }
+    const text = (card.getAttribute('data-search')||'') + ' ' + (card.querySelector('.dnav-name')?.textContent||'').toLowerCase();
+    card.classList.toggle('hidden', !text.includes(q));
+  });
+  // hide empty category sections
+  document.querySelectorAll('#drawerBody .dnav-cat').forEach(section=>{
+    const visibleCards = section.querySelectorAll('.dnav-card:not(.hidden)');
+    section.style.display = visibleCards.length === 0 && q ? 'none' : '';
+  });
+}
+
+// Jump to first/last
+function jumpFirst(){ goToPage(0); }
+function jumpLast(){ goToPage(TOTAL-1); }
+
+// Swipe down on drawer to close
+let drawerTouchStartY = 0;
+document.addEventListener('touchstart', e=>{
+  if(document.getElementById('pageDrawer').classList.contains('open')){
+    drawerTouchStartY = e.touches[0].clientY;
+  }
+},{passive:true});
+document.addEventListener('touchend', e=>{
+  if(document.getElementById('pageDrawer').classList.contains('open')){
+    const dy = e.changedTouches[0].clientY - drawerTouchStartY;
+    if(dy > 60) closeDrawer();
+  }
+},{passive:true});
+
+// Keyboard: Escape closes drawer
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') closeDrawer();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();flipPage(1);}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();flipPage(-1);}
+});
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStartX;if(Math.abs(dx)>50)flipPage(dx<0?1:-1);},{passive:true});
+document.addEventListener('click',initAudio,{once:true});
+document.addEventListener('touchstart',initAudio,{once:true});
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+// Ensure DOM is ready
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',function(){renderPage(0);updateNav();});
+}else{
+  renderPage(0);updateNav();
+}
+</script>
+
+<!-- Page Navigator Overlay -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- Page Navigator Drawer -->
+<div class="page-drawer" id="pageDrawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-header">
+    <div class="drawer-title">📖 PAGE NAVIGATOR</div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-search-wrap">
+    <span class="drawer-search-icon">🔍</span>
+    <input class="drawer-search" id="drawerSearch" type="text" placeholder="Search recipes..." oninput="filterDrawer(this.value)">
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <!-- populated by JS -->
+  </div>
+  <div class="drawer-footer">
+    <div class="drawer-stat"><span id="dfTotal">42</span> pages</div>
+    <div class="drawer-stat"><span>30</span> recipes</div>
+    <div class="drawer-stat"><span>5</span> categories</div>
+  </div>
+</div>
+
+</body>
+</html>
